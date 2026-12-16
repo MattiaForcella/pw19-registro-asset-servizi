@@ -1,0 +1,4 @@
+"id_azienda","revisione","id_fornitura_cpv","id_fornitura","edizione_cpv","codice_completo","motivazione_pertinenza","denominazione_cpv"
+"1","4","1","1","CELEX-02002R2195-20220710","72300000-8","Componente servizi dati esplicita nella fornitura","Data services"
+"1","4","2","1","CELEX-02002R2195-20220710","72400000-4","Componente accesso Internet esplicita nella fornitura","Internet services"
+"1","4","3","2","CELEX-02002R2195-20220710","60100000-9","Trasporto di merci su strada; non deposito o noleggio","Road transport services"

@@ -1,0 +1,27 @@
+{
+  "simulato": true,
+  "azienda": "ALFA",
+  "data_dichiarata": "2026-12-06",
+  "metodo": "CI-1/v1",
+  "asset": {
+    "A-MKT": [
+      2,
+      2,
+      2
+    ]
+  },
+  "scenario": "Postazione marketing isolata dai servizi produttivi censiti; indisponibilita nel turno di 8 ore ritarda soltanto materiale promozionale.",
+  "motivazione": "Contenuti promozionali ricostruibili da copia; nessun dato riservato oltre le bozze interne; alterazioni rilevabili prima della pubblicazione.",
+  "cpv": {
+    "F-CLOUD-A": [
+      "72300000-8",
+      "72400000-4"
+    ],
+    "F-LOG": [
+      "60100000-9"
+    ]
+  },
+  "oggetto_F_LOG": "Trasporto stradale refrigerato di prodotti alimentari; esclusi deposito e noleggio veicoli.",
+  "fonte_cpv": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02002R2195-20220710",
+  "limite": "Scelte didattiche per il caso dichiarato; nessuna valutazione aziendale o approvazione umana reale."
+}

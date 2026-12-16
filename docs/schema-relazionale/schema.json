@@ -1,0 +1,3160 @@
+{
+  "version": "0.1",
+  "date": "2026-12-04",
+  "scope": "Schema logico del registro di asset, servizi e responsabilità.",
+  "key_policy": "ID locali al tipo/azienda; nessuna unicità globale dei soli id locali.",
+  "families": [
+    {
+      "entity": "Azienda",
+      "identity": "azienda",
+      "version": "azienda_versione",
+      "reason": "Codice stabile separato dall’inquadramento e dai dati modificabili."
+    },
+    {
+      "entity": "Asset",
+      "identity": "asset",
+      "version": "asset_versione",
+      "reason": "Codice immutabile, attributi funzionali e CI variabili; metodo CI-1/v1 è costante del contratto, non colonna."
+    },
+    {
+      "entity": "Servizio",
+      "identity": "servizio",
+      "version": "servizio_versione",
+      "reason": "La versione conserva solo il riferimento alla macroarea, senza ripeterne edizione o categoria preassegnata."
+    },
+    {
+      "entity": "Fornitore",
+      "identity": "fornitore",
+      "version": "fornitore_versione",
+      "reason": "Scheda locale variabile, compresa la revisione di contesto; fiscale noto è unicità sullo snapshot, non chiave dello storico."
+    },
+    {
+      "entity": "Persona",
+      "identity": "persona",
+      "version": "persona_versione",
+      "reason": "Affiliazione e recapiti sono variabili; una persona può cambiare affiliazione solo preservando tutti i vincoli sugli incarichi e referenti."
+    },
+    {
+      "entity": "Fornitura",
+      "identity": "fornitura",
+      "version": "fornitura_versione",
+      "reason": "Fornitore e codice sono immutabili, referente e contenuti variabili. La chiave composta esprime il perimetro senza introdurre un ID globale ridondante."
+    },
+    {
+      "entity": "Supporto",
+      "identity": "supporto",
+      "version": "supporto_versione",
+      "reason": "Estremi immutabili; nuova identità quando cambia un estremo. Coppia unica solo fra attivi."
+    },
+    {
+      "entity": "DipendenzaAsset",
+      "identity": "dipendenza_asset",
+      "version": "dipendenza_asset_versione",
+      "reason": "Coppia orientata immutabile; gli estremi sono dello stesso tipo e della stessa azienda."
+    },
+    {
+      "entity": "DipendenzaServizio",
+      "identity": "dipendenza_servizio",
+      "version": "dipendenza_servizio_versione",
+      "reason": "Coppia orientata immutabile; gli estremi sono dello stesso tipo e della stessa azienda."
+    },
+    {
+      "entity": "CoperturaAsset",
+      "identity": "copertura_asset",
+      "version": "copertura_asset_versione",
+      "reason": "Due famiglie tipizzate indipendenti; nessuna combinazione servizio–asset inferita."
+    },
+    {
+      "entity": "CoperturaServizio",
+      "identity": "copertura_servizio",
+      "version": "copertura_servizio_versione",
+      "reason": "Due famiglie tipizzate indipendenti; nessuna combinazione servizio–asset inferita."
+    },
+    {
+      "entity": "FornituraCPV",
+      "identity": "fornitura_cpv",
+      "version": "fornitura_cpv_versione",
+      "reason": "Estremi immutabili compreso il codice catalogo; la motivazione e il ritiro sono versionati."
+    },
+    {
+      "entity": "IncaricoAsset",
+      "identity": "incarico_asset",
+      "version": "incarico_asset_versione",
+      "reason": "Oggetto, persona e ruolo identificano il significato stabile; cambio ruolo crea altro incarico. Per il servizio il ruolo unico è costante derivata."
+    },
+    {
+      "entity": "IncaricoServizio",
+      "identity": "incarico_servizio",
+      "version": "incarico_servizio_versione",
+      "reason": "Oggetto, persona e ruolo identificano il significato stabile; cambio ruolo crea altro incarico. Per il servizio il ruolo unico è costante derivata."
+    },
+    {
+      "entity": "IncaricoAzienda",
+      "identity": "incarico_azienda",
+      "version": "incarico_azienda_versione",
+      "reason": "Oggetto, persona e ruolo identificano il significato stabile; cambio ruolo crea altro incarico. Per il servizio il ruolo unico è costante derivata."
+    }
+  ],
+  "relations": [
+    {
+      "name": "azienda",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda"
+        ],
+        [
+          "codice"
+        ]
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda"
+          ],
+          "rhs": [
+            "codice"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "codice"
+          ],
+          "rhs": [
+            "id_azienda"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "azienda_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "denominazione",
+          "nullable": false,
+          "domain": "Denominazione registrata, modificabile e non identificante."
+        },
+        {
+          "name": "paese",
+          "nullable": false,
+          "domain": "Codice territoriale; nessuna descrizione geografica duplicata."
+        },
+        {
+          "name": "identificativo_fiscale",
+          "nullable": true,
+          "domain": "Testo; presente se e solo se stato_fiscale=noto. Mai identificativi reali nel campione."
+        },
+        {
+          "name": "stato_fiscale",
+          "nullable": false,
+          "domain": "noto | da_acquisire | non_applicabile."
+        },
+        {
+          "name": "motivo_assenza",
+          "nullable": true,
+          "domain": "Motivazione; obbligatoria se non_applicabile."
+        },
+        {
+          "name": "settore",
+          "nullable": false,
+          "domain": "Settore dichiarato nel caso simulato."
+        },
+        {
+          "name": "ipotesi_inquadramento",
+          "nullable": false,
+          "domain": "Ipotesi descrittive del caso; non un algoritmo di assoggettamento."
+        },
+        {
+          "name": "stato_nis_dichiarato",
+          "nullable": false,
+          "domain": "importante | essenziale | da_verificare."
+        },
+        {
+          "name": "fonte_inquadramento",
+          "nullable": true,
+          "domain": "Riferimento della dichiarazione di inquadramento."
+        },
+        {
+          "name": "modello_servizi",
+          "nullable": false,
+          "domain": "Edizione selezionata dall’azienda; metadati immutabili conservati nel repository."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "denominazione",
+            "paese",
+            "identificativo_fiscale",
+            "stato_fiscale",
+            "motivo_assenza",
+            "settore",
+            "ipotesi_inquadramento",
+            "stato_nis_dichiarato",
+            "fonte_inquadramento",
+            "modello_servizi"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "asset",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_asset"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_asset"
+        ],
+        [
+          "id_azienda",
+          "codice"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_asset"
+          ],
+          "rhs": [
+            "codice"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "id_azienda",
+            "codice"
+          ],
+          "rhs": [
+            "id_asset"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "asset_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "nome",
+          "nullable": false,
+          "domain": "Nome descrittivo modificabile, non identificante."
+        },
+        {
+          "name": "descrizione",
+          "nullable": false,
+          "domain": "Descrizione funzionale del fatto; testo non vuoto."
+        },
+        {
+          "name": "tipo",
+          "nullable": false,
+          "domain": "dispositivo | software | dataset | risorsa_tecnica."
+        },
+        {
+          "name": "stato_operativo",
+          "nullable": false,
+          "domain": "bozza | in_esercizio | sospeso."
+        },
+        {
+          "name": "regime_utilizzo",
+          "nullable": false,
+          "domain": "proprio | noleggio | servizio_terzi | altro | da_verificare."
+        },
+        {
+          "name": "nota_titolarita",
+          "nullable": true,
+          "domain": "Nota descrittiva facoltativa sulla titolarità."
+        },
+        {
+          "name": "c",
+          "nullable": true,
+          "domain": "Intero 1..4, riservatezza; NULL=non valutato."
+        },
+        {
+          "name": "i",
+          "nullable": true,
+          "domain": "Intero 1..4, integrità; NULL=non valutato."
+        },
+        {
+          "name": "a",
+          "nullable": true,
+          "domain": "Intero 1..4, disponibilità; NULL=non valutato."
+        },
+        {
+          "name": "scenario_impatto",
+          "nullable": true,
+          "domain": "Scenario alimentare su cui si fondano le valutazioni, inclusi gli utilizzi condivisi."
+        },
+        {
+          "name": "motivazione_ci",
+          "nullable": true,
+          "domain": "Motivazione del giudizio interno CI-1."
+        },
+        {
+          "name": "data_valutazione",
+          "nullable": true,
+          "domain": "Data della valutazione dichiarata; non determina la decorrenza dello storico."
+        },
+        {
+          "name": "riferimento_evidenza",
+          "nullable": true,
+          "domain": "Riferimento atomico a dossier immutabile e identificabile per versione/impronta, non lista di evidenze."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_asset",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_asset",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_asset"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_asset",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "nome",
+            "descrizione",
+            "tipo",
+            "stato_operativo",
+            "regime_utilizzo",
+            "nota_titolarita",
+            "c",
+            "i",
+            "a",
+            "scenario_impatto",
+            "motivazione_ci",
+            "data_valutazione",
+            "riferimento_evidenza"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "servizio",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_servizio"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_servizio"
+        ],
+        [
+          "id_azienda",
+          "codice"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_servizio"
+          ],
+          "rhs": [
+            "codice"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "id_azienda",
+            "codice"
+          ],
+          "rhs": [
+            "id_servizio"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "servizio_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "nome",
+          "nullable": false,
+          "domain": "Nome descrittivo modificabile, non identificante."
+        },
+        {
+          "name": "descrizione",
+          "nullable": false,
+          "domain": "Descrizione funzionale del fatto; testo non vuoto."
+        },
+        {
+          "name": "natura",
+          "nullable": false,
+          "domain": "attivita | servizio."
+        },
+        {
+          "name": "destinatari",
+          "nullable": false,
+          "domain": "interni | esterni | entrambi."
+        },
+        {
+          "name": "stato_operativo",
+          "nullable": false,
+          "domain": "bozza | in_esercizio | sospeso."
+        },
+        {
+          "name": "id_macroarea",
+          "nullable": true,
+          "domain": "Identificatore tecnico globale del catalogo; chiave alternativa (edizione_modello,codice_macroarea)."
+        },
+        {
+          "name": "categoria_assegnata",
+          "nullable": true,
+          "domain": "minimo | basso | medio | alto; assenza significa non classificato."
+        },
+        {
+          "name": "data_valutazione",
+          "nullable": true,
+          "domain": "Data della valutazione dichiarata; non determina la decorrenza dello storico."
+        },
+        {
+          "name": "motivazione_categoria",
+          "nullable": true,
+          "domain": "Motivazione della categoria assegnata e dell’eventuale scostamento."
+        },
+        {
+          "name": "riferimento_evidenza",
+          "nullable": true,
+          "domain": "Riferimento atomico a dossier immutabile e identificabile per versione/impronta, non lista di evidenze."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_servizio",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_servizio",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_servizio"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        },
+        {
+          "columns": [
+            "id_macroarea"
+          ],
+          "target": "macroarea",
+          "target_columns": [
+            "id_macroarea"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_servizio",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "nome",
+            "descrizione",
+            "natura",
+            "destinatari",
+            "stato_operativo",
+            "id_macroarea",
+            "categoria_assegnata",
+            "data_valutazione",
+            "motivazione_categoria",
+            "riferimento_evidenza"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitore",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitore",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitore"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitore"
+        ],
+        [
+          "id_azienda",
+          "codice"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitore"
+          ],
+          "rhs": [
+            "codice"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "id_azienda",
+            "codice"
+          ],
+          "rhs": [
+            "id_fornitore"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitore_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitore",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "denominazione",
+          "nullable": false,
+          "domain": "Denominazione registrata, modificabile e non identificante."
+        },
+        {
+          "name": "paese",
+          "nullable": false,
+          "domain": "Codice territoriale; nessuna descrizione geografica duplicata."
+        },
+        {
+          "name": "identificativo_fiscale",
+          "nullable": true,
+          "domain": "Testo; presente se e solo se stato_fiscale=noto. Mai identificativi reali nel campione."
+        },
+        {
+          "name": "stato_fiscale",
+          "nullable": false,
+          "domain": "noto | da_acquisire | non_applicabile."
+        },
+        {
+          "name": "motivo_assenza",
+          "nullable": true,
+          "domain": "Motivazione; obbligatoria se non_applicabile."
+        },
+        {
+          "name": "criterio_ict",
+          "nullable": false,
+          "domain": "si | no | da_valutare; distinto dal criterio di impatto."
+        },
+        {
+          "name": "criterio_impatto",
+          "nullable": false,
+          "domain": "si | no | da_valutare; il mero numero dei fornitori non determina il valore."
+        },
+        {
+          "name": "motivazione_ict",
+          "nullable": true,
+          "domain": "Motivo obbligatorio per un criterio ICT espresso."
+        },
+        {
+          "name": "motivazione_impatto",
+          "nullable": true,
+          "domain": "Motivo obbligatorio per un criterio di impatto espresso."
+        },
+        {
+          "name": "data_esame",
+          "nullable": true,
+          "domain": "Data dichiarata dell’esame; non sostituisce la revisione del dossier."
+        },
+        {
+          "name": "riferimento_evidenza",
+          "nullable": true,
+          "domain": "Riferimento atomico a dossier immutabile e identificabile per versione/impronta, non lista di evidenze."
+        },
+        {
+          "name": "stato_esame",
+          "nullable": false,
+          "domain": "da_valutare | esaminato | da_riesaminare."
+        },
+        {
+          "name": "contesto_modificato_in",
+          "nullable": false,
+          "domain": "Numero della revisione della stessa azienda dell’ultima variazione pertinente V09; non decresce."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitore",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitore",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitore"
+          ],
+          "target": "fornitore",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitore"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "contesto_modificato_in"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitore",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "denominazione",
+            "paese",
+            "identificativo_fiscale",
+            "stato_fiscale",
+            "motivo_assenza",
+            "criterio_ict",
+            "criterio_impatto",
+            "motivazione_ict",
+            "motivazione_impatto",
+            "data_esame",
+            "riferimento_evidenza",
+            "stato_esame",
+            "contesto_modificato_in"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "persona",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_persona",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_persona"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_persona"
+        ],
+        [
+          "id_azienda",
+          "codice"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_persona"
+          ],
+          "rhs": [
+            "codice"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "id_azienda",
+            "codice"
+          ],
+          "rhs": [
+            "id_persona"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "persona_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_persona",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "nome_visualizzato",
+          "nullable": false,
+          "domain": "Nome della persona nel registro; non è una credenziale."
+        },
+        {
+          "name": "email_professionale",
+          "nullable": true,
+          "domain": "Recapito professionale essenziale; formato e utilizzabilità da controllare."
+        },
+        {
+          "name": "telefono_professionale",
+          "nullable": true,
+          "domain": "Un solo recapito telefonico facoltativo."
+        },
+        {
+          "name": "id_fornitore_affiliazione",
+          "nullable": true,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_persona",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_persona",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_persona"
+          ],
+          "target": "persona",
+          "target_columns": [
+            "id_azienda",
+            "id_persona"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitore_affiliazione"
+          ],
+          "target": "fornitore",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitore"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_persona",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "nome_visualizzato",
+            "email_professionale",
+            "telefono_professionale",
+            "id_fornitore_affiliazione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitura",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitura",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "codice",
+          "nullable": false,
+          "domain": "Codice leggibile immutabile e non riutilizzabile nel perimetro e tipo."
+        },
+        {
+          "name": "id_fornitore",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitura"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitura"
+        ],
+        [
+          "id_azienda",
+          "codice"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitore"
+          ],
+          "target": "fornitore",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitore"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitura"
+          ],
+          "rhs": [
+            "codice",
+            "id_fornitore"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "id_azienda",
+            "codice"
+          ],
+          "rhs": [
+            "id_fornitura",
+            "id_fornitore"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitura_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitura",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "oggetto",
+          "nullable": false,
+          "domain": "Oggetto concreto della fornitura."
+        },
+        {
+          "name": "descrizione",
+          "nullable": false,
+          "domain": "Descrizione funzionale del fatto; testo non vuoto."
+        },
+        {
+          "name": "natura",
+          "nullable": false,
+          "domain": "prodotto | servizio | misto."
+        },
+        {
+          "name": "stato_operativo",
+          "nullable": false,
+          "domain": "bozza | in_essere."
+        },
+        {
+          "name": "riferimento_accordo",
+          "nullable": true,
+          "domain": "Riferimento facoltativo all’accordo; nessuna contabilità del contratto."
+        },
+        {
+          "name": "stato_cpv",
+          "nullable": false,
+          "domain": "classificato | da_acquisire | non_applicabile."
+        },
+        {
+          "name": "motivo_cpv",
+          "nullable": true,
+          "domain": "Obbligatorio se stato_cpv=non_applicabile."
+        },
+        {
+          "name": "id_persona_referente",
+          "nullable": true,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitura",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitura",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitura"
+          ],
+          "target": "fornitura",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitura"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_persona_referente"
+          ],
+          "target": "persona",
+          "target_columns": [
+            "id_azienda",
+            "id_persona"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitura",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "oggetto",
+            "descrizione",
+            "natura",
+            "stato_operativo",
+            "riferimento_accordo",
+            "stato_cpv",
+            "motivo_cpv",
+            "id_persona_referente"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "supporto",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_supporto",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_supporto"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_supporto"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_servizio"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_asset"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_supporto"
+          ],
+          "rhs": [
+            "id_servizio",
+            "id_asset"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "supporto_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_supporto",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "funzione",
+          "nullable": false,
+          "domain": "Funzione svolta dal supporto o dalla copertura."
+        },
+        {
+          "name": "modalita",
+          "nullable": false,
+          "domain": "necessario | sostituibile | ausiliario."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_supporto",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_supporto",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_supporto"
+          ],
+          "target": "supporto",
+          "target_columns": [
+            "id_azienda",
+            "id_supporto"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_supporto",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "funzione",
+            "modalita"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "dipendenza_asset",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_dipendenza_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_dipendente",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_necessario",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_dipendenza_asset"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_dipendenza_asset"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_dipendente"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_necessario"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_dipendenza_asset"
+          ],
+          "rhs": [
+            "id_dipendente",
+            "id_necessario"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "dipendenza_asset_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_dipendenza_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "natura",
+          "nullable": false,
+          "domain": "esecuzione | dati | rete | alimentazione | altro."
+        },
+        {
+          "name": "descrizione",
+          "nullable": false,
+          "domain": "Descrizione funzionale del fatto; testo non vuoto."
+        },
+        {
+          "name": "condizione",
+          "nullable": true,
+          "domain": "Condizione della dipendenza, se pertinente."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_dipendenza_asset",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_dipendenza_asset",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_dipendenza_asset"
+          ],
+          "target": "dipendenza_asset",
+          "target_columns": [
+            "id_azienda",
+            "id_dipendenza_asset"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_dipendenza_asset",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "natura",
+            "descrizione",
+            "condizione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "dipendenza_servizio",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_dipendenza_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_dipendente",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_necessario",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_dipendenza_servizio"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_dipendenza_servizio"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_dipendente"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_necessario"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_dipendenza_servizio"
+          ],
+          "rhs": [
+            "id_dipendente",
+            "id_necessario"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "dipendenza_servizio_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_dipendenza_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "natura",
+          "nullable": false,
+          "domain": "processo | informazione | continuita | altro."
+        },
+        {
+          "name": "descrizione",
+          "nullable": false,
+          "domain": "Descrizione funzionale del fatto; testo non vuoto."
+        },
+        {
+          "name": "condizione",
+          "nullable": true,
+          "domain": "Condizione della dipendenza, se pertinente."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_dipendenza_servizio",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_dipendenza_servizio",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_dipendenza_servizio"
+          ],
+          "target": "dipendenza_servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_dipendenza_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_dipendenza_servizio",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "natura",
+            "descrizione",
+            "condizione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "copertura_asset",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_copertura_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_fornitura",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_copertura_asset"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_copertura_asset"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitura"
+          ],
+          "target": "fornitura",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitura"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_asset"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_copertura_asset"
+          ],
+          "rhs": [
+            "id_fornitura",
+            "id_asset"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "copertura_asset_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_copertura_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "funzione",
+          "nullable": false,
+          "domain": "Funzione svolta dal supporto o dalla copertura."
+        },
+        {
+          "name": "condizioni",
+          "nullable": true,
+          "domain": "Condizioni della copertura; non possono occultare la copertura del singolo utilizzo esclusa."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_copertura_asset",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_copertura_asset",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_copertura_asset"
+          ],
+          "target": "copertura_asset",
+          "target_columns": [
+            "id_azienda",
+            "id_copertura_asset"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_copertura_asset",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "funzione",
+            "condizioni"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "copertura_servizio",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_copertura_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_fornitura",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_copertura_servizio"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_copertura_servizio"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitura"
+          ],
+          "target": "fornitura",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitura"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_servizio"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_copertura_servizio"
+          ],
+          "rhs": [
+            "id_fornitura",
+            "id_servizio"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "copertura_servizio_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_copertura_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "funzione",
+          "nullable": false,
+          "domain": "Funzione svolta dal supporto o dalla copertura."
+        },
+        {
+          "name": "condizioni",
+          "nullable": true,
+          "domain": "Condizioni della copertura; non possono occultare la copertura del singolo utilizzo esclusa."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_copertura_servizio",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_copertura_servizio",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_copertura_servizio"
+          ],
+          "target": "copertura_servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_copertura_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_copertura_servizio",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "funzione",
+            "condizioni"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitura_cpv",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitura_cpv",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_fornitura",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "edizione_cpv",
+          "nullable": false,
+          "domain": "Identificatore dell’edizione immutabile del vocabolario; fonte nel repository."
+        },
+        {
+          "name": "codice_completo",
+          "nullable": false,
+          "domain": "Codice CPV completo di cifra di controllo, conservato come testo."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitura_cpv"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitura_cpv"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitura"
+          ],
+          "target": "fornitura",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitura"
+          ]
+        },
+        {
+          "columns": [
+            "edizione_cpv",
+            "codice_completo"
+          ],
+          "target": "codice_cpv",
+          "target_columns": [
+            "edizione_cpv",
+            "codice_completo"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitura_cpv"
+          ],
+          "rhs": [
+            "id_fornitura",
+            "edizione_cpv",
+            "codice_completo"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "fornitura_cpv_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_fornitura_cpv",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "motivazione_pertinenza",
+          "nullable": false,
+          "domain": "Perché il codice CPV è pertinente alla fornitura."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_fornitura_cpv",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_fornitura_cpv",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_fornitura_cpv"
+          ],
+          "target": "fornitura_cpv",
+          "target_columns": [
+            "id_azienda",
+            "id_fornitura_cpv"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_fornitura_cpv",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "motivazione_pertinenza"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_asset",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_persona",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "ruolo",
+          "nullable": false,
+          "domain": "responsabile_principale | custode_tecnico; immutabile per identità."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_asset"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_asset"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_persona"
+          ],
+          "target": "persona",
+          "target_columns": [
+            "id_azienda",
+            "id_persona"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_asset"
+          ],
+          "target": "asset",
+          "target_columns": [
+            "id_azienda",
+            "id_asset"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_asset"
+          ],
+          "rhs": [
+            "id_asset",
+            "id_persona",
+            "ruolo"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_asset_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_asset",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "descrizione_mandato",
+          "nullable": false,
+          "domain": "Descrizione del mandato dell’incarico."
+        },
+        {
+          "name": "riferimento_designazione",
+          "nullable": true,
+          "domain": "Riferimento documentale della designazione, se disponibile."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_asset",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_asset",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_incarico_asset"
+          ],
+          "target": "incarico_asset",
+          "target_columns": [
+            "id_azienda",
+            "id_incarico_asset"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_asset",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "descrizione_mandato",
+            "riferimento_designazione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_servizio",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_persona",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_servizio"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_servizio"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_persona"
+          ],
+          "target": "persona",
+          "target_columns": [
+            "id_azienda",
+            "id_persona"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_servizio"
+          ],
+          "target": "servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_servizio"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_servizio"
+          ],
+          "rhs": [
+            "id_servizio",
+            "id_persona"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_servizio_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_servizio",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "descrizione_mandato",
+          "nullable": false,
+          "domain": "Descrizione del mandato dell’incarico."
+        },
+        {
+          "name": "riferimento_designazione",
+          "nullable": true,
+          "domain": "Riferimento documentale della designazione, se disponibile."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_servizio",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_servizio",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_incarico_servizio"
+          ],
+          "target": "incarico_servizio",
+          "target_columns": [
+            "id_azienda",
+            "id_incarico_servizio"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_servizio",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "descrizione_mandato",
+            "riferimento_designazione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_azienda",
+      "kind": "identita",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_azienda",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "id_persona",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "ruolo",
+          "nullable": false,
+          "domain": "responsabile_principale | punto_contatto_NIS | sostituto_punto_contatto | referente_CSIRT | sostituto_CSIRT; immutabile per identità."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_azienda"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_azienda"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "id_persona"
+          ],
+          "target": "persona",
+          "target_columns": [
+            "id_azienda",
+            "id_persona"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_azienda"
+          ],
+          "rhs": [
+            "id_persona",
+            "ruolo"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "incarico_azienda_versione",
+      "kind": "versione",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "id_incarico_azienda",
+          "nullable": false,
+          "domain": "Identificatore locale del relativo estremo; stesso perimetro aziendale."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "stato_record",
+          "nullable": false,
+          "domain": "attivo | ritirato; attivo comprende anche le bozze."
+        },
+        {
+          "name": "descrizione_mandato",
+          "nullable": false,
+          "domain": "Descrizione del mandato dell’incarico."
+        },
+        {
+          "name": "riferimento_designazione",
+          "nullable": true,
+          "domain": "Riferimento documentale della designazione, se disponibile."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "id_incarico_azienda",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "id_incarico_azienda",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda",
+            "id_incarico_azienda"
+          ],
+          "target": "incarico_azienda",
+          "target_columns": [
+            "id_azienda",
+            "id_incarico_azienda"
+          ]
+        },
+        {
+          "columns": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "target": "revisione",
+          "target_columns": [
+            "id_azienda",
+            "numero_revisione"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "id_incarico_azienda",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "stato_record",
+            "descrizione_mandato",
+            "riferimento_designazione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "macroarea",
+      "kind": "catalogo",
+      "columns": [
+        {
+          "name": "id_macroarea",
+          "nullable": false,
+          "domain": "Identificatore tecnico globale del catalogo; chiave alternativa (edizione_modello,codice_macroarea)."
+        },
+        {
+          "name": "edizione_modello",
+          "nullable": false,
+          "domain": "Identificatore dell’edizione immutabile delle macroaree; fonte nel repository."
+        },
+        {
+          "name": "codice_macroarea",
+          "nullable": false,
+          "domain": "Codice interno dichiarato tale, unico nell’edizione."
+        },
+        {
+          "name": "denominazione",
+          "nullable": false,
+          "domain": "Denominazione registrata, modificabile e non identificante."
+        },
+        {
+          "name": "categoria_preassegnata",
+          "nullable": false,
+          "domain": "minimo | basso | medio | alto; proprietà del catalogo, non del servizio."
+        }
+      ],
+      "primary_key": [
+        "id_macroarea"
+      ],
+      "candidate_keys": [
+        [
+          "id_macroarea"
+        ],
+        [
+          "edizione_modello",
+          "codice_macroarea"
+        ]
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_macroarea"
+          ],
+          "rhs": [
+            "edizione_modello",
+            "codice_macroarea",
+            "denominazione",
+            "categoria_preassegnata"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        },
+        {
+          "lhs": [
+            "edizione_modello",
+            "codice_macroarea"
+          ],
+          "rhs": [
+            "id_macroarea",
+            "denominazione",
+            "categoria_preassegnata"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "codice_cpv",
+      "kind": "catalogo",
+      "columns": [
+        {
+          "name": "edizione_cpv",
+          "nullable": false,
+          "domain": "Identificatore dell’edizione immutabile del vocabolario; fonte nel repository."
+        },
+        {
+          "name": "codice_completo",
+          "nullable": false,
+          "domain": "Codice CPV completo di cifra di controllo, conservato come testo."
+        },
+        {
+          "name": "denominazione",
+          "nullable": false,
+          "domain": "Denominazione registrata, modificabile e non identificante."
+        }
+      ],
+      "primary_key": [
+        "edizione_cpv",
+        "codice_completo"
+      ],
+      "candidate_keys": [
+        [
+          "edizione_cpv",
+          "codice_completo"
+        ]
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "edizione_cpv",
+            "codice_completo"
+          ],
+          "rhs": [
+            "denominazione"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    },
+    {
+      "name": "revisione",
+      "kind": "registro",
+      "columns": [
+        {
+          "name": "id_azienda",
+          "nullable": false,
+          "domain": "Identificatore del perimetro aziendale; non un identificativo ACN."
+        },
+        {
+          "name": "numero_revisione",
+          "nullable": false,
+          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+        },
+        {
+          "name": "registrata_il",
+          "nullable": false,
+          "domain": "Istante UTC ordinato coerentemente con le revisioni impegnate; non una chiave unica."
+        },
+        {
+          "name": "autore_tecnico",
+          "nullable": false,
+          "domain": "Identificativo testuale del curatore tecnico; non Persona né validatore di business."
+        },
+        {
+          "name": "motivo",
+          "nullable": false,
+          "domain": "Motivo del cambiamento atomico registrato."
+        }
+      ],
+      "primary_key": [
+        "id_azienda",
+        "numero_revisione"
+      ],
+      "candidate_keys": [
+        [
+          "id_azienda",
+          "numero_revisione"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "id_azienda"
+          ],
+          "target": "azienda",
+          "target_columns": [
+            "id_azienda"
+          ]
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "lhs": [
+            "id_azienda",
+            "numero_revisione"
+          ],
+          "rhs": [
+            "registrata_il",
+            "autore_tecnico",
+            "motivo"
+          ],
+          "basis": "Identità o chiave alternativa dichiarata."
+        }
+      ]
+    }
+  ],
+  "conditional_uniqueness": [
+    {
+      "id": "U01",
+      "table": "supporto",
+      "columns": [
+        "id_azienda",
+        "id_servizio",
+        "id_asset"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U02",
+      "table": "dipendenza_asset",
+      "columns": [
+        "id_azienda",
+        "id_dipendente",
+        "id_necessario"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U03",
+      "table": "dipendenza_servizio",
+      "columns": [
+        "id_azienda",
+        "id_dipendente",
+        "id_necessario"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U04",
+      "table": "copertura_asset",
+      "columns": [
+        "id_azienda",
+        "id_fornitura",
+        "id_asset"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U05",
+      "table": "copertura_servizio",
+      "columns": [
+        "id_azienda",
+        "id_fornitura",
+        "id_servizio"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U06",
+      "table": "fornitura_cpv",
+      "columns": [
+        "id_azienda",
+        "id_fornitura",
+        "edizione_cpv",
+        "codice_completo"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U07",
+      "table": "incarico_asset",
+      "columns": [
+        "id_azienda",
+        "id_asset",
+        "id_persona",
+        "ruolo"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U08",
+      "table": "incarico_servizio",
+      "columns": [
+        "id_azienda",
+        "id_servizio",
+        "id_persona"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U09",
+      "table": "incarico_azienda",
+      "columns": [
+        "id_azienda",
+        "id_persona",
+        "ruolo"
+      ],
+      "predicate": "Ultima versione a r attiva"
+    },
+    {
+      "id": "U10",
+      "table": "fornitore_versione",
+      "columns": [
+        "id_azienda",
+        "paese",
+        "identificativo_fiscale"
+      ],
+      "predicate": "Ultima versione a r per tutte le identità censite, anche ritirate, con stato_fiscale=noto; non su tutte le versioni storiche"
+    }
+  ],
+  "constants": {
+    "metodo_ci": "CI-1/v1, contratto versionato",
+    "incarico_servizio.ruolo": "responsabile_principale, contratto versionato"
+  },
+  "derived": [
+    "criticita",
+    "asset_critico",
+    "rilevanza_fornitore",
+    "categoria_preassegnata_del_servizio",
+    "ultima_revisione_oggetto",
+    "revisione_creazione"
+  ]
+}

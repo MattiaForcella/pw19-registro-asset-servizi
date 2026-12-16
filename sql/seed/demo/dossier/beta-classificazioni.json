@@ -1,0 +1,18 @@
+{
+  "simulato": true,
+  "azienda": "BETA",
+  "metodo": "CI-1/v1",
+  "data_dichiarata": "2026-12-04",
+  "asset": {
+    "A-LOTTI": [
+      2,
+      4,
+      3
+    ]
+  },
+  "scenario": "Archivio locale BETA: alterazione dei lotti compromette il rilascio; nessun Supporto censito nel campione minimo.",
+  "servizi": {
+    "S-TRAC": "alto"
+  },
+  "limite": "Dossier didattico, nessuna approvazione umana o valutazione aziendale reale."
+}

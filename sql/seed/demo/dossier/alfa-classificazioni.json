@@ -1,0 +1,35 @@
+{
+  "simulato": true,
+  "azienda": "ALFA",
+  "metodo": "CI-1/v1",
+  "data_dichiarata": "2026-12-04",
+  "asset": {
+    "A-LOTTI": [
+      2,
+      4,
+      3
+    ],
+    "A-MES": [
+      2,
+      3,
+      3
+    ],
+    "A-DB": [
+      2,
+      4,
+      3
+    ],
+    "A-HOST": [
+      2,
+      3,
+      3
+    ]
+  },
+  "scenario": "Indisponibilita o alterazione dei dati compromette tracciabilita e rilascio lotti; A-LOTTI sostiene S-TRAC e S-QUAL. Turno simulato: 8 ore.",
+  "servizi": {
+    "S-TRAC": "alto",
+    "S-QUAL": "alto",
+    "S-MAG": "basso"
+  },
+  "limite": "Dossier didattico, nessuna approvazione umana o valutazione aziendale reale."
+}

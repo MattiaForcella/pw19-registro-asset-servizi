@@ -1,0 +1,222 @@
+{
+  "data_registrazione": "2026-12-16",
+  "natura": "test reali PostgreSQL e CSV PW19-R1; nessuna verifica normativa",
+  "ambiente": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "postgres": "PostgreSQL 18.7 on aarch64-apple-darwin27.2.0, compiled by Apple clang version 21.0.0 (clang-2100.4.1.1), 64-bit"
+  },
+  "totale": 29,
+  "superati": 29,
+  "test": [
+    {
+      "test": "X01_X12_proiezioni",
+      "atteso": "16 proiezioni, conteggi attesi e fotografia unica",
+      "esito": "superato",
+      "effettivo": "16 file, conteggi [4, 3, 2, 2, 0, 1, 1, 3, 3, 1, 5, 3, 0, 4, 3, 5]"
+    },
+    {
+      "test": "S05_ignoto",
+      "atteso": "Marketing ignoto in X12, assente in X01 e presente in X11",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "X03_rilevanza",
+      "atteso": "Esiti per azienda; dossier obsoleto escluso dal sottoinsieme rilevanti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "X09_azienda",
+      "atteso": "Incarico aziendale esportato con ruolo e designazione; contatto incluso",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "X10_identita",
+      "atteso": "Contatti unici per ID, stessa email non fonde persone, orfani esclusi",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "X03_X10_storico",
+      "atteso": "Email e nomi della revisione richiesta, mai correnti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S02_incarichi",
+      "atteso": "Cambio responsabile esportato soltanto nella nuova revisione",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S10_ritiri",
+      "atteso": "Asset/collegamenti ritirati esclusi dal nuovo pacchetto, vecchio intatto",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V13_bozze",
+      "atteso": "Bozze e sospesi rimangono nell’inventario e non eludono il gate",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S11_granularita",
+      "atteso": "Due CPV e due coperture restano due righe ciascuno",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "X_revisione_errata",
+      "atteso": "Tutte le 16 funzioni rifiutano revisioni o aziende assenti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_diagnostico",
+      "atteso": "ALFA produce 16 file e tre anomalie",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_controllato_bloccato",
+      "atteso": "ALFA produce soltanto X11 e manifest bloccato",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_controllato",
+      "atteso": "BETA produce 16 file, incluso vuoti con intestazione",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_ripetibilita",
+      "atteso": "File dati identici byte per byte e SHA-256 uguali",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_caratteri",
+      "atteso": "Accenti, virgole, virgolette, CR/LF e prefisso formula conservati dal DB al CSV",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_null_vuoto",
+      "atteso": "NULL e stringa vuota realmente letti dal DB rimangono distinti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_no_sovrascrittura",
+      "atteso": "Destinazione esistente rifiutata, bytes precedenti intatti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_corruzione",
+      "atteso": "Verificatore rifiuta CSV alterato",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_manifest_coerente",
+      "atteso": "Etichetta controllata falsa rifiutata quando restano anomalie bloccanti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S13_parser",
+      "atteso": "Parser rifiuta BOM, quoting malformato, terminatore e valori non quotati",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_cli",
+      "atteso": "CLI: esito 2 per gate bloccato e 1 per parametri/revisione errati",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R07_lettore",
+      "atteso": "Export con LOGIN reader; scrittura negata",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S12_export_concorrente",
+      "atteso": "Revisione non impegnata invisibile; r precedente stabile durante/dopo commit",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S04_impatto",
+      "atteso": "Cloud raggiunge 4 asset e 3 servizi; logistica solo S-MAG",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S09_ciclo_diamante",
+      "atteso": "Visita finita senza duplicati; percorso multiplo non moltiplica nodi",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S09d_impatto_storico",
+      "atteso": "Nessun percorso ottenuto mescolando archi vecchi e nuovi",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S08_impatto",
+      "atteso": "Isolamento ALFA/BETA e rifiuto sorgenti inesistenti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "R03_upgrade",
+      "atteso": "Upgrade del solo nucleo preserva dati e passato; riesecuzione rifiutata atomicamente",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    }
+  ],
+  "sha256": {
+    "sql/upgrade_export.sql": "9b02bfa47d35a558c152d74c245537a8f774e7a27a0b2161a8dce2a72fd20002",
+    "sql/ruoli.sql": "b1c172df7e1771951f6c9e434d7aaedfc9cd46f523d98c7f0e49edc7f37196b9",
+    "sql/install.sql": "377c3a02d2ec3977f1da88cef9c89c169de90e6fb13eab3c80737d396c035e35",
+    "sql/upgrade_catalogo_trasporto.sql": "30920b5afebdafabb6dcad3e2360603b300eed5bd7f7c20e2129b211a48fe144",
+    "sql/grants_export.sql": "b526e07d109c324ddb590b5650a9906a05de260942a7456ee3ca4caabd51e32e",
+    "sql/migrations/001_schema.sql": "72d387e9f091c2d001fbce20a4e9cf15f4063bf4ea59164c6fb1ad53f6a88256",
+    "sql/migrations/004_estrazioni.sql": "4948fecd098b573b1520c608289aefadb7b700ee3c1043cc735160625526a1a4",
+    "sql/migrations/002_api.sql": "e4fb7123bdc8190c5ffa289f5c510a57c1d9bf0d72d3a1f3b0af190397a2db5f",
+    "sql/migrations/005_impatto.sql": "d58d8d0c61fa045d0e2a5de06199e9d8da99d6afa17da4665d63cd71fc61beb4",
+    "sql/migrations/003_diagnostica.sql": "cbc677f2ef10ddae296ccdd2c46c1897859d5d4625928e61dfda2be7c8a813e7",
+    "sql/seed/demo/002_alfa_completa.sql": "1ef8e83679f806ed435bb3c6d3a4afe6561fcd8497054f64bdd2d84ad2c6d159",
+    "sql/seed/demo/001_alfa_beta.sql": "c7d0037fa8b81934ccb99f4b956e77ba767fbee718a6810f8975e59257e88b34",
+    "sql/seed/demo/dossier/alfa-esame-2-r3.json": "8425e6ef7b90a08c1b4d5e58506e20c427b55b32c0da039ea0106803283fa011",
+    "sql/seed/demo/dossier/beta-classificazioni.json": "e56399354a92121a8859ad19fbe0e873d8d86a6222403bb85904013fe278c406",
+    "sql/seed/demo/dossier/alfa-esame-1-r3.json": "903338701d54c0a32765945f4dc8862fd598d336bc44b68f2c0f521888376ec4",
+    "sql/seed/demo/dossier/alfa-classificazioni.json": "13b22a1e75ddbb7ed1a293ace9fb1a6d5d2ccf55c3b9488685c09faaaec8b471",
+    "sql/seed/demo/dossier/alfa-esame-1-r1.json": "cba3acf39491077b71cdffab80498e7c1d3a421b9f27fcb7842bcb4386890c1b",
+    "sql/seed/demo/dossier/alfa-completamento-ci-cpv-r3.json": "5385b457e1944ad665a1117f58c3db566542c71595cc589a6a73a83c04f851c0",
+    "sql/seed/demo/dossier/beta-esame-1-r1.json": "e19539190f7ab65449a22a311f95ff5bfe4e4740bdae62bf4f357733c4d9a65d",
+    "sql/seed/demo/dossier/alfa-esame-2-r1.json": "de77db3d023fd18f440d61d7ec6fbf0ea3e605a01151dc7363beb61e6788e415",
+    "sql/seed/reference/cataloghi.sql": "69c9f6d6d20026ae3ed02a302841f0c581e46caeb097b0abe3588858c6f98933",
+    "scripts/genera_estrazioni.py": "1e6c75253c1b783db3aca9f4cc6c0225427dc0c3e6819cbf907968469e8823ea",
+    "scripts/esporta.py": "83a03971e3bfe51cb8b5e5bb0c8331c89a26e1441558cc59920604462ab3f5f9",
+    "scripts/genera_sql.py": "faba0968bbdcc8eea074945cb47c1d5630dcd9287bf966d3564ce8a66bd53466",
+    "scripts/genera_demo.py": "68d70145b7cff86bb131c747ddf579e3d296af40a656292b8326f8f3ca072a3d",
+    "scripts/genera_completamento.py": "208af15d7b3677b5a114b85b96eaef2772019ddfbe748bca0465c3158c9a04a6",
+    "scripts/verifica_pacchetto.py": "0ae245b9f2f4e942a07d9c561a8e1b8ad5f0363447704632fb14379e06a9e03d",
+    "scripts/postgres_locale.py": "a4bfcc77def5ee6505f59a62d63217b10a4455f8ad2fb0e203752982925987e2",
+    "tests/test_database.py": "6d9765542af20f8a5fb6bb95f2eefa847ae53da1eb994448e13f5cb73b968c02",
+    "tests/verifica_piani.py": "d6692aaaa9f8fb3ec1b137af8ff06ee65e60287b04d853f04e275acd4361c2a7",
+    "tests/test_riproduzione.py": "88487b8e77b740255700ceffb2e7da38002701180d49e7ebfbf1c9bc25870b8b",
+    "tests/test_export.py": "acffab1d2cdaeb248b263b045b652901cb11dd3a0b90c33423fb90192e23716b",
+    "tests/fixtures/install_nucleo.sql": "3c6f404ad5189b4461768f68f9dabdd2dfab2b0e28867e5e6162386d97b6ccbe",
+    "tests/fixtures/cataloghi_pre_trasporto.sql": "a7ea3ee61bd443fef50809652a39f02d5ba1a7a44c16b08b5a7a4c9b06c93991"
+  }
+}

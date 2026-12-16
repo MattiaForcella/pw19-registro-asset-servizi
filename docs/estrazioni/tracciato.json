@@ -1,0 +1,835 @@
+{
+  "versione": "PW19-R1",
+  "encoding": "UTF-8",
+  "bom": false,
+  "separatore": ",",
+  "terminatore_record": "LF",
+  "null": "campo vuoto non quotato",
+  "valori_non_nulli": "tutti quotati; doppi apici raddoppiati",
+  "proiezioni": [
+    {
+      "funzione": "x01_asset_critici",
+      "file": "x01_asset_critici.csv",
+      "chiave": [
+        "id_asset"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "nome",
+          "tipo": "text"
+        },
+        {
+          "nome": "tipo",
+          "tipo": "text"
+        },
+        {
+          "nome": "c",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "i",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "a",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "scenario_impatto",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivazione_ci",
+          "tipo": "text"
+        },
+        {
+          "nome": "data_valutazione",
+          "tipo": "date"
+        },
+        {
+          "nome": "riferimento_evidenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "metodo_ci",
+          "tipo": "text"
+        },
+        {
+          "nome": "criticita",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "id_responsabile_principale",
+          "tipo": "integer"
+        }
+      ]
+    },
+    {
+      "funzione": "x02_servizi",
+      "file": "x02_servizi.csv",
+      "chiave": [
+        "id_servizio"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "nome",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione",
+          "tipo": "text"
+        },
+        {
+          "nome": "natura",
+          "tipo": "text"
+        },
+        {
+          "nome": "destinatari",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_operativo",
+          "tipo": "text"
+        },
+        {
+          "nome": "id_macroarea",
+          "tipo": "integer"
+        },
+        {
+          "nome": "categoria_assegnata",
+          "tipo": "text"
+        },
+        {
+          "nome": "data_valutazione",
+          "tipo": "date"
+        },
+        {
+          "nome": "motivazione_categoria",
+          "tipo": "text"
+        },
+        {
+          "nome": "riferimento_evidenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "edizione_modello",
+          "tipo": "text"
+        },
+        {
+          "nome": "codice_macroarea",
+          "tipo": "text"
+        },
+        {
+          "nome": "macroarea",
+          "tipo": "text"
+        },
+        {
+          "nome": "categoria_preassegnata",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x03_fornitori",
+      "file": "x03_fornitori.csv",
+      "chiave": [
+        "id_fornitore"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitore",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "denominazione",
+          "tipo": "text"
+        },
+        {
+          "nome": "paese",
+          "tipo": "text"
+        },
+        {
+          "nome": "identificativo_fiscale",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_fiscale",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivo_assenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "criterio_ict",
+          "tipo": "text"
+        },
+        {
+          "nome": "criterio_impatto",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivazione_ict",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivazione_impatto",
+          "tipo": "text"
+        },
+        {
+          "nome": "data_esame",
+          "tipo": "date"
+        },
+        {
+          "nome": "riferimento_evidenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_esame",
+          "tipo": "text"
+        },
+        {
+          "nome": "contesto_modificato_in",
+          "tipo": "integer"
+        },
+        {
+          "nome": "esito_derivato",
+          "tipo": "text"
+        },
+        {
+          "nome": "esito_aggiornato",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x04_forniture",
+      "file": "x04_forniture.csv",
+      "chiave": [
+        "id_fornitura"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitura",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "id_fornitore",
+          "tipo": "integer"
+        },
+        {
+          "nome": "oggetto",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione",
+          "tipo": "text"
+        },
+        {
+          "nome": "natura",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_operativo",
+          "tipo": "text"
+        },
+        {
+          "nome": "riferimento_accordo",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_cpv",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivo_cpv",
+          "tipo": "text"
+        },
+        {
+          "nome": "id_persona_referente",
+          "tipo": "integer"
+        }
+      ]
+    },
+    {
+      "funzione": "x05_cpv_forniture",
+      "file": "x05_cpv_forniture.csv",
+      "chiave": [
+        "id_fornitura_cpv"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitura_cpv",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitura",
+          "tipo": "integer"
+        },
+        {
+          "nome": "edizione_cpv",
+          "tipo": "text"
+        },
+        {
+          "nome": "codice_completo",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivazione_pertinenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "denominazione_cpv",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x06_coperture_asset",
+      "file": "x06_coperture_asset.csv",
+      "chiave": [
+        "id_copertura_asset"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_copertura_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitura",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "funzione",
+          "tipo": "text"
+        },
+        {
+          "nome": "condizioni",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x06_coperture_servizi",
+      "file": "x06_coperture_servizi.csv",
+      "chiave": [
+        "id_copertura_servizio"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_copertura_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_fornitura",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "funzione",
+          "tipo": "text"
+        },
+        {
+          "nome": "condizioni",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x07_supporti",
+      "file": "x07_supporti.csv",
+      "chiave": [
+        "id_supporto"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_supporto",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "funzione",
+          "tipo": "text"
+        },
+        {
+          "nome": "modalita",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x08_dipendenze_asset",
+      "file": "x08_dipendenze_asset.csv",
+      "chiave": [
+        "id_dipendenza_asset"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_dipendenza_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_dipendente",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_necessario",
+          "tipo": "integer"
+        },
+        {
+          "nome": "natura",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione",
+          "tipo": "text"
+        },
+        {
+          "nome": "condizione",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x08_dipendenze_servizi",
+      "file": "x08_dipendenze_servizi.csv",
+      "chiave": [
+        "id_dipendenza_servizio"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_dipendenza_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_dipendente",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_necessario",
+          "tipo": "integer"
+        },
+        {
+          "nome": "natura",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione",
+          "tipo": "text"
+        },
+        {
+          "nome": "condizione",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x09_incarichi_asset",
+      "file": "x09_incarichi_asset.csv",
+      "chiave": [
+        "id_incarico_asset"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_incarico_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_persona",
+          "tipo": "integer"
+        },
+        {
+          "nome": "ruolo",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione_mandato",
+          "tipo": "text"
+        },
+        {
+          "nome": "riferimento_designazione",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x09_incarichi_servizi",
+      "file": "x09_incarichi_servizi.csv",
+      "chiave": [
+        "id_incarico_servizio"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_incarico_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_servizio",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_persona",
+          "tipo": "integer"
+        },
+        {
+          "nome": "descrizione_mandato",
+          "tipo": "text"
+        },
+        {
+          "nome": "riferimento_designazione",
+          "tipo": "text"
+        },
+        {
+          "nome": "ruolo",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x09_incarichi_azienda",
+      "file": "x09_incarichi_azienda.csv",
+      "chiave": [
+        "id_incarico_azienda"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_incarico_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_persona",
+          "tipo": "integer"
+        },
+        {
+          "nome": "ruolo",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione_mandato",
+          "tipo": "text"
+        },
+        {
+          "nome": "riferimento_designazione",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x10_contatti",
+      "file": "x10_contatti.csv",
+      "chiave": [
+        "id_persona"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_persona",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "nome_visualizzato",
+          "tipo": "text"
+        },
+        {
+          "nome": "email_professionale",
+          "tipo": "text"
+        },
+        {
+          "nome": "telefono_professionale",
+          "tipo": "text"
+        },
+        {
+          "nome": "id_fornitore_affiliazione",
+          "tipo": "integer"
+        }
+      ]
+    },
+    {
+      "funzione": "x11_anomalie",
+      "file": "x11_anomalie.csv",
+      "chiave": [
+        "regola",
+        "tipo",
+        "id",
+        "gravita",
+        "messaggio"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "regola",
+          "tipo": "text"
+        },
+        {
+          "nome": "tipo",
+          "tipo": "text"
+        },
+        {
+          "nome": "id",
+          "tipo": "integer"
+        },
+        {
+          "nome": "gravita",
+          "tipo": "text"
+        },
+        {
+          "nome": "messaggio",
+          "tipo": "text"
+        }
+      ]
+    },
+    {
+      "funzione": "x12_asset",
+      "file": "x12_asset.csv",
+      "chiave": [
+        "id_asset"
+      ],
+      "colonne": [
+        {
+          "nome": "id_azienda",
+          "tipo": "integer"
+        },
+        {
+          "nome": "revisione",
+          "tipo": "integer"
+        },
+        {
+          "nome": "id_asset",
+          "tipo": "integer"
+        },
+        {
+          "nome": "codice",
+          "tipo": "text"
+        },
+        {
+          "nome": "nome",
+          "tipo": "text"
+        },
+        {
+          "nome": "descrizione",
+          "tipo": "text"
+        },
+        {
+          "nome": "tipo",
+          "tipo": "text"
+        },
+        {
+          "nome": "stato_operativo",
+          "tipo": "text"
+        },
+        {
+          "nome": "regime_utilizzo",
+          "tipo": "text"
+        },
+        {
+          "nome": "nota_titolarita",
+          "tipo": "text"
+        },
+        {
+          "nome": "c",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "i",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "a",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "scenario_impatto",
+          "tipo": "text"
+        },
+        {
+          "nome": "motivazione_ci",
+          "tipo": "text"
+        },
+        {
+          "nome": "data_valutazione",
+          "tipo": "date"
+        },
+        {
+          "nome": "riferimento_evidenza",
+          "tipo": "text"
+        },
+        {
+          "nome": "metodo_ci",
+          "tipo": "text"
+        },
+        {
+          "nome": "criticita",
+          "tipo": "smallint"
+        },
+        {
+          "nome": "esito_ci",
+          "tipo": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "simulato": true,
+  "azienda": "ALFA",
+  "revisione_esaminata": 1,
+  "fornitore": 2,
+  "forniture": [
+    2
+  ],
+  "criterio_ict": "no",
+  "criterio_impatto": "si",
+  "motivazione": "Valutazione simulata dei servizi censiti, inclusione di tutte le forniture non ritirate",
+  "limite": "Nessuna attestazione di conformita o approvazione reale"
+}

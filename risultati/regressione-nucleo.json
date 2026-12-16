@@ -1,0 +1,570 @@
+{
+  "data_registrazione": "2026-12-16",
+  "natura": "test reali PostgreSQL; non test CSV o conformita normativa",
+  "ambiente": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "postgres": "PostgreSQL 18.7 on aarch64-apple-darwin27.2.0, compiled by Apple clang version 21.0.0 (clang-2100.4.1.1), 64-bit"
+  },
+  "totale": 87,
+  "superati": 87,
+  "test": [
+    {
+      "test": "R03_installazione",
+      "atteso": "33 tabelle e 205 colonne, stessa nullabilità logica",
+      "esito": "superato",
+      "effettivo": "33 tabelle, 205 colonne coerenti"
+    },
+    {
+      "test": "R03_riesecuzione",
+      "atteso": "Installazione e seed ripetuti rifiutati, fotografie invariate",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S01_supporti",
+      "atteso": "Il dataset dei lotti (A-LOTTI) serve la tracciabilità (S-TRAC) e il controllo qualità (S-QUAL)",
+      "esito": "superato",
+      "effettivo": "1,2"
+    },
+    {
+      "test": "S05_lacune",
+      "atteso": "Tre lacune del seed: CI marketing e due CPV",
+      "esito": "superato",
+      "effettivo": "3"
+    },
+    {
+      "test": "S05_controllato",
+      "atteso": "Completezza rifiutata sul seed diagnostico",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW13"
+    },
+    {
+      "test": "L_S02_isolamento",
+      "atteso": "Stessi ID/codici validi in ALFA/BETA, esiti diversi",
+      "esito": "superato",
+      "effettivo": "t"
+    },
+    {
+      "test": "S08_azienda_estranea",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW01"
+    },
+    {
+      "test": "V01_codice_duplicato",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505"
+    },
+    {
+      "test": "V01_estremo_assente",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW03"
+    },
+    {
+      "test": "S09_autoriferimento",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "L_S05_estremo_immutabile",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 55000 PW10"
+    },
+    {
+      "test": "V10_codice_immutabile",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 55000 PW10"
+    },
+    {
+      "test": "V10_ruolo_immutabile",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 55000 PW10"
+    },
+    {
+      "test": "L_S06_una_immagine",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505 PW05"
+    },
+    {
+      "test": "S10_ritiro_isolato",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW03"
+    },
+    {
+      "test": "V03_azienda_ritirata",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato P0001 PW03"
+    },
+    {
+      "test": "V04_due_principali",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505 PW04"
+    },
+    {
+      "test": "V04_affiliazione",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW04"
+    },
+    {
+      "test": "V04_referente_estraneo",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW04"
+    },
+    {
+      "test": "U01_duplicato_attivo",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505 PW02"
+    },
+    {
+      "test": "U10_fiscale_duplicato",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505 U10"
+    },
+    {
+      "test": "V09_contesto_non_scrivibile",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 22023 PW_INPUT"
+    },
+    {
+      "test": "V09_esame_senza_protocollo",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514 PW09"
+    },
+    {
+      "test": "V12_ambito_non_previsto",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 22023 PW_INPUT"
+    },
+    {
+      "test": "V12_campo_non_previsto",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 22023 PW_INPUT"
+    },
+    {
+      "test": "R03_null_obbligatorio",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23502"
+    },
+    {
+      "test": "R03_dominio_tipo",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "R03_catalogo_assente",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23503"
+    },
+    {
+      "test": "V07_dossier_non_identificabile",
+      "atteso": "Operazione rifiutata integralmente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_c_0",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_c_5",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_c_1",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "S05a_c_4",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "4"
+    },
+    {
+      "test": "S05a_c_None",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "NULL"
+    },
+    {
+      "test": "S05a_i_0",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_i_5",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_i_1",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "S05a_i_4",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "4"
+    },
+    {
+      "test": "S05a_i_None",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "NULL"
+    },
+    {
+      "test": "S05a_a_0",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_a_5",
+      "atteso": "Fuori scala rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23514"
+    },
+    {
+      "test": "S05a_a_1",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "S05a_a_4",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "4"
+    },
+    {
+      "test": "S05a_a_None",
+      "atteso": "Valore ammesso; NULL rimane ignoto",
+      "esito": "superato",
+      "effettivo": "NULL"
+    },
+    {
+      "test": "S05a_soglia",
+      "atteso": "Massimo 2 e 3 distinti, NULL ignoto anche con 4",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S02_cambio_responsabile",
+      "atteso": "Anna nel passato, Luca nel nuovo stato",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V04_due_custodi",
+      "atteso": "Pluralità custodi ammessa",
+      "esito": "superato",
+      "effettivo": "2"
+    },
+    {
+      "test": "V04_incarichi_azienda",
+      "atteso": "Ruoli istituzionali plurimi ammessi, principale esclusivo",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V04_incarico_servizio",
+      "atteso": "Secondo principale del servizio respinto",
+      "esito": "superato",
+      "effettivo": "Rifiutato 23505 PW04"
+    },
+    {
+      "test": "U10_fiscale_ritirato",
+      "atteso": "Fiscale noto riservato anche sulla scheda ritirata",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "L_S09_unicita_snapshot",
+      "atteso": "Due identità stessa coppia, una ritirata, ammesse",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "L_S11_atomicita",
+      "atteso": "Errore dopo identità nuove: nessun residuo o revisione",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S07_storico",
+      "atteso": "Vecchi contatti/nome e creazione futura corretti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "L_S04_L_S12_ritiro_riattivazione",
+      "atteso": "Nessuna resurrezione prima della nuova versione attiva",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S10_ritiro_correlato",
+      "atteso": "Ritiro atomico di asset e relazioni, passato integro",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S03a_email_nome",
+      "atteso": "Email e nome non invalidano fornitori",
+      "esito": "superato",
+      "effettivo": "t"
+    },
+    {
+      "test": "S03b_componente_isolata",
+      "atteso": "CI marketing non invalida fornitori",
+      "esito": "superato",
+      "effettivo": "t"
+    },
+    {
+      "test": "S03c_componente_collegata",
+      "atteso": "Scenario DB invalida entrambi; BETA intatta",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S03d_arco_rimosso",
+      "atteso": "Entrambi i fornitori selezionati prima/dopo",
+      "esito": "superato",
+      "effettivo": "2"
+    },
+    {
+      "test": "S03e_fornitura_alternativa",
+      "atteso": "Nuovo titolare e fornitori esistenti invalidati",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S03_sostituzione_fornitore",
+      "atteso": "Percorso vecchio e nuovo separati, tre contesti avanzati",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S03f_dossier_obsoleto",
+      "atteso": "Modifica poi annullamento non rende applicabile un vecchio dossier",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V09_dossier_email",
+      "atteso": "Dossier precedente ammesso dopo soli recapiti",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V09_elenco_completo",
+      "atteso": "Dossier con lista incompleta rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato P0001 PW09"
+    },
+    {
+      "test": "V09_dossier_futuro",
+      "atteso": "Revisione futura rifiutata",
+      "esito": "superato",
+      "effettivo": "Rifiutato 40001 PW09"
+    },
+    {
+      "test": "V09_contesto_generale",
+      "atteso": "Tutti i fornitori invalidati con segnalazione generale",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V07_supporti_incompletezza",
+      "atteso": "Variazione supporto cancella data/evidenza CI e categoria, non il passato",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V08_edizione",
+      "atteso": "Cambio edizione rende categoria incompleta",
+      "esito": "superato",
+      "effettivo": "3"
+    },
+    {
+      "test": "S06_scostamento",
+      "atteso": "Scostamento senza dossier salvato ma bloccante",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "S11_due_cpv_due_coperture",
+      "atteso": "2 CPV, 2 coperture distinti; nessun prodotto cartesiano memorizzato",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V11_non_applicabile",
+      "atteso": "CPV non applicabile con codici o senza motivo rimane diagnostico",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V06_recapito",
+      "atteso": "Email mancante visibile e blocca completezza",
+      "esito": "superato",
+      "effettivo": "t"
+    },
+    {
+      "test": "V13_bozze",
+      "atteso": "Le bozze non spariscono dal perimetro",
+      "esito": "superato",
+      "effettivo": "1"
+    },
+    {
+      "test": "S09b_diamante",
+      "atteso": "Diamante senza falsi cicli",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "S09c_ciclo_separato",
+      "atteso": "Ciclo di componente separata segnalato; visita termina",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V02_ciclo_servizi",
+      "atteso": "Cicli del grafo servizi diagnosticati separatamente",
+      "esito": "superato",
+      "effettivo": "2"
+    },
+    {
+      "test": "S09d_revisioni",
+      "atteso": "Nessun percorso costruito mescolando archi vecchi e nuovi",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V10_permessi",
+      "atteso": "Ruolo ordinario non modifica archivio né helper",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V10_trigger",
+      "atteso": "UPDATE DELETE TRUNCATE rifiutati anche al proprietario ordinario",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V05_revisione_attesa",
+      "atteso": "Revisione attesa obsoleta rifiutata",
+      "esito": "superato",
+      "effettivo": "Rifiutato 40001 PW_CONFLICT"
+    },
+    {
+      "test": "V05_isolamento",
+      "atteso": "REPEATABLE READ esplicitamente rifiutato",
+      "esito": "superato",
+      "effettivo": "Rifiutato 25001 PW_ISO"
+    },
+    {
+      "test": "V05_una_revisione",
+      "atteso": "Seconda revisione stessa azienda/transazione rifiutata",
+      "esito": "superato",
+      "effettivo": "Rifiutato 25001 PW_TX"
+    },
+    {
+      "test": "V05_savepoint",
+      "atteso": "Il rilascio del SAVEPOINT non consente una seconda revisione",
+      "esito": "superato",
+      "effettivo": "Rifiutato 25001 PW_TX"
+    },
+    {
+      "test": "S12_concorrenza",
+      "atteso": "Scritture stessa azienda serializzate; lettore vede solo stato impegnato; altra azienda procede",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V13_completezza_positiva",
+      "atteso": "Un perimetro completo supera il gate; controllo non è export",
+      "esito": "superato",
+      "effettivo": "verificato mediante asserzioni"
+    },
+    {
+      "test": "V14_dossier_seed",
+      "atteso": "Ogni hash delle evidenze seed risolve a un dossier conservato",
+      "esito": "superato",
+      "effettivo": "5 riferimenti risolti"
+    },
+    {
+      "test": "R04_revisione_inesistente",
+      "atteso": "Anche lettura tipizzata vuota rifiuta revisione inesistente",
+      "esito": "superato",
+      "effettivo": "Rifiutato 22023 PW_REV"
+    }
+  ],
+  "sha256": {
+    "sql/upgrade_export.sql": "9b02bfa47d35a558c152d74c245537a8f774e7a27a0b2161a8dce2a72fd20002",
+    "sql/ruoli.sql": "b1c172df7e1771951f6c9e434d7aaedfc9cd46f523d98c7f0e49edc7f37196b9",
+    "sql/install.sql": "377c3a02d2ec3977f1da88cef9c89c169de90e6fb13eab3c80737d396c035e35",
+    "sql/upgrade_catalogo_trasporto.sql": "30920b5afebdafabb6dcad3e2360603b300eed5bd7f7c20e2129b211a48fe144",
+    "sql/grants_export.sql": "b526e07d109c324ddb590b5650a9906a05de260942a7456ee3ca4caabd51e32e",
+    "sql/migrations/001_schema.sql": "72d387e9f091c2d001fbce20a4e9cf15f4063bf4ea59164c6fb1ad53f6a88256",
+    "sql/migrations/004_estrazioni.sql": "4948fecd098b573b1520c608289aefadb7b700ee3c1043cc735160625526a1a4",
+    "sql/migrations/002_api.sql": "e4fb7123bdc8190c5ffa289f5c510a57c1d9bf0d72d3a1f3b0af190397a2db5f",
+    "sql/migrations/005_impatto.sql": "d58d8d0c61fa045d0e2a5de06199e9d8da99d6afa17da4665d63cd71fc61beb4",
+    "sql/migrations/003_diagnostica.sql": "cbc677f2ef10ddae296ccdd2c46c1897859d5d4625928e61dfda2be7c8a813e7",
+    "sql/seed/demo/002_alfa_completa.sql": "1ef8e83679f806ed435bb3c6d3a4afe6561fcd8497054f64bdd2d84ad2c6d159",
+    "sql/seed/demo/001_alfa_beta.sql": "c7d0037fa8b81934ccb99f4b956e77ba767fbee718a6810f8975e59257e88b34",
+    "sql/seed/demo/dossier/alfa-esame-2-r3.json": "8425e6ef7b90a08c1b4d5e58506e20c427b55b32c0da039ea0106803283fa011",
+    "sql/seed/demo/dossier/beta-classificazioni.json": "e56399354a92121a8859ad19fbe0e873d8d86a6222403bb85904013fe278c406",
+    "sql/seed/demo/dossier/alfa-esame-1-r3.json": "903338701d54c0a32765945f4dc8862fd598d336bc44b68f2c0f521888376ec4",
+    "sql/seed/demo/dossier/alfa-classificazioni.json": "13b22a1e75ddbb7ed1a293ace9fb1a6d5d2ccf55c3b9488685c09faaaec8b471",
+    "sql/seed/demo/dossier/alfa-esame-1-r1.json": "cba3acf39491077b71cdffab80498e7c1d3a421b9f27fcb7842bcb4386890c1b",
+    "sql/seed/demo/dossier/alfa-completamento-ci-cpv-r3.json": "5385b457e1944ad665a1117f58c3db566542c71595cc589a6a73a83c04f851c0",
+    "sql/seed/demo/dossier/beta-esame-1-r1.json": "e19539190f7ab65449a22a311f95ff5bfe4e4740bdae62bf4f357733c4d9a65d",
+    "sql/seed/demo/dossier/alfa-esame-2-r1.json": "de77db3d023fd18f440d61d7ec6fbf0ea3e605a01151dc7363beb61e6788e415",
+    "sql/seed/reference/cataloghi.sql": "69c9f6d6d20026ae3ed02a302841f0c581e46caeb097b0abe3588858c6f98933",
+    "scripts/genera_estrazioni.py": "1e6c75253c1b783db3aca9f4cc6c0225427dc0c3e6819cbf907968469e8823ea",
+    "scripts/esporta.py": "83a03971e3bfe51cb8b5e5bb0c8331c89a26e1441558cc59920604462ab3f5f9",
+    "scripts/genera_sql.py": "faba0968bbdcc8eea074945cb47c1d5630dcd9287bf966d3564ce8a66bd53466",
+    "scripts/genera_demo.py": "68d70145b7cff86bb131c747ddf579e3d296af40a656292b8326f8f3ca072a3d",
+    "scripts/genera_completamento.py": "208af15d7b3677b5a114b85b96eaef2772019ddfbe748bca0465c3158c9a04a6",
+    "scripts/verifica_pacchetto.py": "0ae245b9f2f4e942a07d9c561a8e1b8ad5f0363447704632fb14379e06a9e03d",
+    "scripts/postgres_locale.py": "a4bfcc77def5ee6505f59a62d63217b10a4455f8ad2fb0e203752982925987e2",
+    "tests/test_database.py": "6d9765542af20f8a5fb6bb95f2eefa847ae53da1eb994448e13f5cb73b968c02",
+    "tests/verifica_piani.py": "d6692aaaa9f8fb3ec1b137af8ff06ee65e60287b04d853f04e275acd4361c2a7",
+    "tests/test_riproduzione.py": "88487b8e77b740255700ceffb2e7da38002701180d49e7ebfbf1c9bc25870b8b",
+    "tests/test_export.py": "acffab1d2cdaeb248b263b045b652901cb11dd3a0b90c33423fb90192e23716b",
+    "tests/fixtures/install_nucleo.sql": "3c6f404ad5189b4461768f68f9dabdd2dfab2b0e28867e5e6162386d97b6ccbe",
+    "tests/fixtures/cataloghi_pre_trasporto.sql": "a7ea3ee61bd443fef50809652a39f02d5ba1a7a44c16b08b5a7a4c9b06c93991"
+  }
+}

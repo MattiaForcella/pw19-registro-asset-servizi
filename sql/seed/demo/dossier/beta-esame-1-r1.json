@@ -1,0 +1,11 @@
+{
+  "simulato": true,
+  "azienda": "BETA",
+  "revisione_esaminata": 1,
+  "fornitore": 1,
+  "forniture": [],
+  "criterio_ict": "no",
+  "criterio_impatto": "no",
+  "motivazione": "Valutazione simulata dei servizi censiti, inclusione di tutte le forniture non ritirate",
+  "limite": "Nessuna attestazione di conformita o approvazione reale"
+}

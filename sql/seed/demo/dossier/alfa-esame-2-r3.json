@@ -1,0 +1,13 @@
+{
+  "simulato": true,
+  "azienda": "ALFA",
+  "revisione_esaminata": 3,
+  "fornitore": 2,
+  "forniture": [
+    2
+  ],
+  "criterio_ict": "no",
+  "criterio_impatto": "si",
+  "motivazione": "Riesame del contesto r3, incluse classificazioni CPV e precisazione del trasporto stradale; criteri del caso simulato confermati.",
+  "limite": "Nessuna attestazione di conformita o approvazione reale"
+}
