@@ -63,8 +63,8 @@ La sigla **r2** indica la seconda revisione dell’azienda. Gli identificativi n
 
 | Passaggio | Risultato da osservare |
 | --- | --- |
-| [Installare e caricare i dati](docs/implementazione/operazioni.md#installazione-e-dati-dimostrativi) | ALFA a r2 ha cinque asset, tre servizi, due fornitori e due forniture. Mancano la valutazione di criticità della risorsa marketing e le classificazioni di due forniture. |
-| Completare ALFA e riesaminare i fornitori | A r3 si completano le informazioni mancanti. A r4 i due fornitori sono stati riesaminati e il controllo di completezza è superato. BETA rimane a r2. |
+| [Installare e caricare i dati](docs/implementazione/operazioni.md#installazione-e-dati-dimostrativi) | Il caricamento di base restituisce `1, 2, 1, 2` nella colonna `scrivi_revisione`. Sono le revisioni 1 e 2 di ALFA e poi di BETA. ALFA a r2 ha cinque asset, tre servizi, due fornitori e due forniture. Mancano la valutazione di criticità della risorsa marketing e le classificazioni di due forniture. |
+| Completare ALFA e riesaminare i fornitori | Il secondo caricamento restituisce `3, 4` per ALFA. A r3 si completano le informazioni mancanti. A r4 i due fornitori sono stati riesaminati e il controllo di completezza è superato. BETA rimane a r2. |
 | [Confrontare le aziende](docs/implementazione/operazioni.md#query-storico-e-scrittura-controllata) | Entrambe hanno il dataset dei lotti (`A-LOTTI`) e il servizio di tracciabilità (`S-TRAC`). In ALFA il dataset serve la tracciabilità e il controllo qualità (`S-QUAL`). In BETA non è registrato alcun collegamento. |
 | Verificare l’impatto del fornitore cloud | La funzione individua quattro asset e tre servizi potenzialmente coinvolti. |
 | Cambiare il recapito di Luca | La scrittura crea r5. La lettura a r4 restituisce ancora il recapito precedente. |
@@ -86,7 +86,7 @@ La prova automatica confronta questi tre file byte per byte con quelli prodotti 
 
 ## Risultati del collaudo
 
-Le prove del 16 dicembre 2026 sono state eseguite su una copia dei materiali senza cronologia Git. Le tre serie di verifiche tecniche sono incluse nel percorso della guida. L’impronta della guida nel rapporto si riferisce al testo usato nella prova. Le indicazioni per scegliere una nuova cartella di laboratorio sono state aggiunte in seguito.
+Le prove del 16 dicembre 2026 sono state eseguite su una copia dei materiali senza cronologia Git. Le tre serie di verifiche tecniche sono incluse nel percorso della guida. L’impronta della guida nel rapporto si riferisce al testo usato nella prova. I chiarimenti sulla cartella di laboratorio e sui messaggi dei caricamenti sono stati aggiunti in seguito.
 
 | Rapporto | Esito | Che cosa verifica |
 | --- | ---: | --- |

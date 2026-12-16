@@ -59,7 +59,9 @@ SQL
 "$PW19_PGBIN/psql" -X -v ON_ERROR_STOP=1 -h "$PW19_LAB/socket" -p "$PW19_PORT" -U pw19_demo_writer -d "$PW19_DB" -f sql/seed/demo/001_alfa_beta.sql
 ```
 
-Atteso: ALFA e BETA alla revisione **2**. ALFA ha 5 asset, 3 servizi, 2 fornitori e 2 forniture; diagnostica con tre lacune: valutazione di criticità (CI) della risorsa marketing (A-MKT) e classificazione di due forniture secondo il vocabolario comune per gli appalti (CPV). BETA è un campione minimo completo, senza forniture. ID fiscali ed email sono simulati. [Cataloghi, dossier e significato dei dati](cataloghi.md).
+Nel Terminale compare `SET`, seguito da quattro risultati nella colonna `scrivi_revisione`, nell’ordine **`1, 2, 1, 2`**. I primi due riguardano ALFA, gli altri BETA. Per ciascuna azienda, la revisione 1 registra il censimento e la revisione 2 registra gli esami dei fornitori. Il messaggio finale `RESET` indica che la sessione è tornata al ruolo iniziale.
+
+Dopo il caricamento entrambe le aziende sono alla revisione **2**. ALFA ha 5 asset, 3 servizi, 2 fornitori e 2 forniture; diagnostica con tre lacune: valutazione di criticità (CI) della risorsa marketing (A-MKT) e classificazione di due forniture secondo il vocabolario comune per gli appalti (CPV). BETA è un campione minimo completo, senza forniture. ID fiscali ed email sono simulati. [Cataloghi, dossier e significato dei dati](cataloghi.md).
 
 Per proseguire con le interrogazioni alla revisione 4 eseguire anche il secondo caricamento.
 
@@ -68,7 +70,7 @@ Per proseguire con le interrogazioni alla revisione 4 eseguire anche il secondo 
 "$PW19_PGBIN/psql" -X -v ON_ERROR_STOP=1 -h "$PW19_LAB/socket" -p "$PW19_PORT" -U pw19_demo_writer -d "$PW19_DB" -f sql/seed/demo/002_alfa_completa.sql
 ```
 
-Atteso: ALFA **r3** completa CI/CPV e richiede il riesame dei fornitori; **r4** applica i dossier basati su r3 e supera il controllo tecnico. La fotografia diagnostica r2 resta consultabile. BETA rimane a r2. Gli script di seed non sono idempotenti: la revisione attesa impedisce una seconda applicazione. Ogni chiamata costituisce una transazione; un errore successivo non annulla le chiamate già impegnate. Non rilanciare alla cieca un seed interrotto: controllare le revisioni e, per riprodurre questo esempio, usare un database nuovo.
+Tra `SET` e `RESET`, la colonna `scrivi_revisione` restituisce **`3, 4`** per ALFA. A **r3** si completano la valutazione di criticità e i codici CPV e diventa necessario riesaminare i fornitori. A **r4** si applicano i dossier basati su r3 e il controllo di completezza è superato. La fotografia diagnostica r2 resta consultabile. BETA rimane a r2. Gli script di seed non sono idempotenti: la revisione attesa impedisce una seconda applicazione. Ogni chiamata costituisce una transazione; un errore successivo non annulla le chiamate già impegnate. Non rilanciare alla cieca un seed interrotto: controllare le revisioni e, per riprodurre questo esempio, usare un database nuovo.
 
 ## Query, storico e scrittura controllata
 
