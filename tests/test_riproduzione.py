@@ -15,7 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
-GUIDE=ROOT/'docs/implementazione/operazioni.md'
+GUIDE=ROOT/'README.md'
 sys.path.insert(0,str(ROOT/'scripts'))
 from esporta import verify_package
 
@@ -145,6 +145,21 @@ def phase(name):
     print('PASS guida:',name,flush=True)
 
 
+def read_blocks(markdown):
+    phases = [
+        ('ambiente', 3), ('installazione', 4), ('base', 1), ('completa', 1),
+        ('lettura', 7), ('scrittura', 2), ('export', 3), ('blocco', 1),
+        ('verifiche', 3), ('backup', 1), ('ripristino', 3), ('arresto', 2),
+    ]
+    pattern = r'^<!-- pw19-check: ([a-z]+) -->\n\n```sh\n(.*?)\n```$'
+    commands = re.findall(pattern, markdown, re.M | re.S)
+    expected = [name for name, count in phases for _ in range(count)]
+    if [name for name, _ in commands] != expected:
+        raise ValueError('Comandi del README mancanti o riordinati: controllare i marcatori pw19-check')
+    return [(name, '\n'.join(code for phase, code in commands if phase == name))
+            for name, _ in phases]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pg-bin');parser.add_argument('--report',default='.tmp/test_riproduzione.json')
@@ -153,14 +168,10 @@ def main():
     if not args.pg_bin:parser.error('--pg-bin richiesto')
     pg_bin=Path(args.pg_bin).resolve();lab=Path(tempfile.mkdtemp(prefix='pw19-guida-',dir='/tmp')).resolve()
     env=dict(os.environ,PW19_LAB=str(lab),PW19_PGBIN=str(pg_bin),PW19_CHECK_LOG=str(lab/'checks.jsonl'))
-    # Si eseguono i blocchi della guida nella stessa shell, conservando le variabili.
-    # L’elenco atteso rende visibile una modifica accidentale dell’ordine dei passaggi.
-    blocks=[]
-    for code in re.findall(r'```sh\n(.*?)\n```',GUIDE.read_text(),re.S):
-        match=re.match(r'# pw19-check: ([a-z]+)\n',code)
-        if match:blocks.append((match[1],code))
-    expected=['ambiente','installazione','base','completa','lettura','scrittura','export','blocco','verifiche','backup','ripristino','arresto']
-    assert [n for n,_ in blocks]==expected,'Blocchi della guida mancanti o riordinati: riesaminare il test'
+    # I marcatori HTML lasciano copiabili i comandi anche in zsh interattiva.
+    # Ogni fase può contenere più blocchi, da eseguire prima del controllo.
+    blocks = read_blocks(GUIDE.read_text())
+    expected = [name for name, _ in blocks]
     script='set -eu\n'+''.join(c+'\n'+shlex.quote(sys.executable)+' '+shlex.quote(str(Path(__file__).resolve()))+' --fase '+n+'\n' for n,c in blocks)
     ok=False
     try:

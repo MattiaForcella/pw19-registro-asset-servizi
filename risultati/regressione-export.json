@@ -1,5 +1,5 @@
 {
-  "data_registrazione": "2026-12-16",
+  "data_registrazione": "2026-12-17",
   "natura": "test reali PostgreSQL e CSV PW19-R1; nessuna verifica normativa",
   "ambiente": {
     "os": "macOS-27.2.1-arm64-arm-64bit",
@@ -214,7 +214,7 @@
     "scripts/postgres_locale.py": "a4bfcc77def5ee6505f59a62d63217b10a4455f8ad2fb0e203752982925987e2",
     "tests/test_database.py": "6d9765542af20f8a5fb6bb95f2eefa847ae53da1eb994448e13f5cb73b968c02",
     "tests/verifica_piani.py": "d6692aaaa9f8fb3ec1b137af8ff06ee65e60287b04d853f04e275acd4361c2a7",
-    "tests/test_riproduzione.py": "88487b8e77b740255700ceffb2e7da38002701180d49e7ebfbf1c9bc25870b8b",
+    "tests/test_riproduzione.py": "12122633204454a6885c8a9d04007151602f2b8d201b8dedc6573178127a0558",
     "tests/test_export.py": "acffab1d2cdaeb248b263b045b652901cb11dd3a0b90c33423fb90192e23716b",
     "tests/fixtures/install_nucleo.sql": "3c6f404ad5189b4461768f68f9dabdd2dfab2b0e28867e5e6162386d97b6ccbe",
     "tests/fixtures/cataloghi_pre_trasporto.sql": "a7ea3ee61bd443fef50809652a39f02d5ba1a7a44c16b08b5a7a4c9b06c93991"

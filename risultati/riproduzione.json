@@ -1,5 +1,5 @@
 {
-  "data_registrazione": "2026-12-16",
+  "data_registrazione": "2026-12-17",
   "natura": "Esecuzione dei comandi della guida su due cluster nuovi; verifiche tecniche, non conformita normativa",
   "ambiente": {
     "os": "macOS-27.2.1-arm64-arm-64bit",
@@ -73,7 +73,7 @@
   "cluster_arrestati": true,
   "cronologia_git_presente": false,
   "sha256": {
-    "docs/implementazione/operazioni.md": "177c4589eb7e22a9f804aade0a1b316ebad9622b2a5fbcdb7a382d0a5e0436c4",
+    "README.md": "2952238a737aa269b35504c12e4f9b8fa3d4bc1109991151bf3e112515c6ed5d",
     "docs/estrazioni/tracciato.json": "4814c0117d4be218a13cbba636a1a71f3f431c079e826e2cdac3a12c12edf774",
     "docs/schema-relazionale/schema.json": "b09e876fa0d88a644d0421b3bcf40f8b83a199a75c626de9bbe758fe462a4f57",
     "esempi/x03_fornitori.csv": "c9cad6df80b3d903be7e5a905d9049e2ceed1ae2a0812ff12e625cafa565cc4d",
@@ -109,7 +109,7 @@
     "scripts/postgres_locale.py": "a4bfcc77def5ee6505f59a62d63217b10a4455f8ad2fb0e203752982925987e2",
     "tests/test_database.py": "6d9765542af20f8a5fb6bb95f2eefa847ae53da1eb994448e13f5cb73b968c02",
     "tests/verifica_piani.py": "d6692aaaa9f8fb3ec1b137af8ff06ee65e60287b04d853f04e275acd4361c2a7",
-    "tests/test_riproduzione.py": "88487b8e77b740255700ceffb2e7da38002701180d49e7ebfbf1c9bc25870b8b",
+    "tests/test_riproduzione.py": "12122633204454a6885c8a9d04007151602f2b8d201b8dedc6573178127a0558",
     "tests/test_export.py": "acffab1d2cdaeb248b263b045b652901cb11dd3a0b90c33423fb90192e23716b",
     "tests/fixtures/install_nucleo.sql": "3c6f404ad5189b4461768f68f9dabdd2dfab2b0e28867e5e6162386d97b6ccbe",
     "tests/fixtures/cataloghi_pre_trasporto.sql": "a7ea3ee61bd443fef50809652a39f02d5ba1a7a44c16b08b5a7a4c9b06c93991"
