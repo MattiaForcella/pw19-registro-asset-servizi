@@ -15,7 +15,15 @@ Se i binari non sono disponibili, costruirli una volta (download sorgente uffici
 python3 scripts/postgres_locale.py build --root /tmp/pw19-build
 ```
 
-Il percorso predefinito qui sotto è quello di questa build. Se si riusa una distribuzione 18.7, prima impostare `export PW19_PGBIN="/percorso/assoluto/bin"`. Scegliere una directory laboratorio breve e nuova, per esempio `export PW19_LAB=/tmp/pw19-locale-2`, se quella predefinita contiene già un'esecuzione. Non riutilizzare dati personali o di produzione.
+Se si riusa una distribuzione 18.7, prima impostare `export PW19_PGBIN="/percorso/assoluto/bin"`.
+
+Per partire da zero serve una cartella di laboratorio nuova. Se `/tmp/pw19-locale` contiene già una prova, oppure `PW19_LAB` punta a un laboratorio già usato, eseguire questo comando **prima del blocco con `init`**.
+
+```sh
+PW19_LAB="$(mktemp -d /tmp/pw19-lab.XXXXXX)" && export PW19_LAB
+```
+
+`mktemp` crea una cartella vuota con un nome univoco. Se il comando riesce, proseguire nella stessa finestra del Terminale. Il blocco seguente usa la cartella appena creata e conserva il laboratorio precedente. Se si parte da una finestra nuova e `/tmp/pw19-locale` è libero, si può eseguire direttamente il blocco seguente. Usare soltanto dati dimostrativi.
 
 ```sh
 # pw19-check: ambiente

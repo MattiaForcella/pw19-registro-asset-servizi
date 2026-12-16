@@ -86,7 +86,7 @@ La prova automatica confronta questi tre file byte per byte con quelli prodotti 
 
 ## Risultati del collaudo
 
-Le prove del 16 dicembre 2026 sono state eseguite su una copia dei materiali senza cronologia Git. Le tre serie di verifiche tecniche sono incluse nel percorso della guida.
+Le prove del 16 dicembre 2026 sono state eseguite su una copia dei materiali senza cronologia Git. Le tre serie di verifiche tecniche sono incluse nel percorso della guida. L’impronta della guida nel rapporto si riferisce al testo usato nella prova. Le indicazioni per scegliere una nuova cartella di laboratorio sono state aggiunte in seguito.
 
 | Rapporto | Esito | Che cosa verifica |
 | --- | ---: | --- |
