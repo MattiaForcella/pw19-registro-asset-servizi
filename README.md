@@ -10,7 +10,33 @@ Il caso di studio è **ALFA**, un’impresa alimentare simulata. Il registro des
 
 ## Come ripetere il collaudo
 
-Occorrono Python 3.9 o successivo con la libreria standard, una shell POSIX e i programmi server e client di PostgreSQL **18.7**. L’ambiente verificato è macOS su Apple Silicon. Eseguire i comandi dalla cartella che contiene questo README con un utente ordinario.
+### Passaggio 1 — Scaricare il progetto e aprirlo nel Terminale
+
+Se hai già il progetto sul Mac, puoi partire dal punto 3. Se sei già nella cartella del progetto nel Terminale, passa direttamente alla verifica con `ls`.
+
+1. Nella pagina del progetto su GitHub, fai clic su **Code** e scegli **Download ZIP**.
+2. Nel Finder apri **Download** e fai doppio clic sul file ZIP per estrarlo. Se il browser ha già estratto l’archivio, usa la cartella che trovi in Download.
+3. Nel Finder individua la cartella che contiene `README.md`, `scripts` e `sql`. Il nome della cartella può includere quello del branch, per esempio `-main`.
+4. Premi **⌘ + Spazio**, scrivi **Terminale** e premi **Invio**.
+5. Nel Terminale scrivi `cd` seguito da uno spazio. Trascina dal Finder la cartella del progetto nella finestra del Terminale e premi **Invio**. Il Mac inserisce il percorso completo della cartella.
+
+Per verificare di essere nella cartella giusta, digita il comando seguente e premi **Invio**.
+
+```sh
+ls
+```
+
+Dovresti vedere queste voci, anche se disposte su più righe.
+
+```text
+README.md  docs  esempi  risultati  scripts  sql  tests
+```
+
+Se manca qualche voce, controlla di aver trascinato la cartella che contiene direttamente questi file e ripeti il punto 5. Esegui i comandi successivi nella stessa finestra del Terminale.
+
+### Passaggio 2 — Preparare PostgreSQL
+
+Occorrono Python 3.9 o successivo con la libreria standard, una shell POSIX e i programmi server e client di PostgreSQL **18.7**. L’ambiente verificato è macOS su Apple Silicon. Usa un account ordinario, senza `sudo`.
 
 Se PostgreSQL è già installato, usare `export PW19_PGBIN="/percorso/assoluto/bin"` indicando la cartella che contiene `postgres`, `pg_ctl` e `psql`. In alternativa, per compilare la versione usata nelle prove servono gli strumenti di sviluppo di macOS, Make, curl, tar e una connessione Internet.
 
@@ -19,7 +45,9 @@ python3 scripts/postgres_locale.py build --root /tmp/pw19-build
 export PW19_PGBIN=/tmp/pw19-build/install/bin
 ```
 
-Con i binari disponibili, avviare il collaudo automatico.
+### Passaggio 3 — Avviare il collaudo automatico
+
+Dopo aver impostato `PW19_PGBIN`, esegui il comando seguente.
 
 ```sh
 python3 tests/test_riproduzione.py --pg-bin "$PW19_PGBIN" --report .tmp/risultati/riproduzione.json
