@@ -21,7 +21,8 @@ CREATE FUNCTION _rilevanza(x jsonb) RETURNS text LANGUAGE sql IMMUTABLE AS $$
 $$;
 
 -- Diagnosi di cicli ORIENTATI per entrambe le famiglie e tutte le componenti.
--- UNION elimina coppie già visitate; il diamante non è un ciclo.
+-- UNION elimina le coppie già visitate. Due percorsi possono convergere senza formare un ciclo.
+-- Il controllo cerca un percorso che ritorna al nodo di partenza.
 CREATE FUNCTION _cicli(s jsonb,t text) RETURNS SETOF integer
 LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pw19,pg_temp AS $$
  WITH RECURSIVE edges(u,v) AS (

@@ -44,7 +44,7 @@ CREATE TRIGGER immutabile BEFORE UPDATE OR DELETE OR TRUNCATE ON azienda_version
 
 COMMENT ON COLUMN azienda_versione.id_azienda IS 'Identificatore del perimetro aziendale; non un identificativo ACN.';
 
-COMMENT ON COLUMN azienda_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN azienda_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN azienda_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -115,7 +115,7 @@ COMMENT ON COLUMN asset_versione.id_azienda IS 'Identificatore del perimetro azi
 
 COMMENT ON COLUMN asset_versione.id_asset IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN asset_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN asset_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN asset_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -189,7 +189,7 @@ COMMENT ON COLUMN servizio_versione.id_azienda IS 'Identificatore del perimetro 
 
 COMMENT ON COLUMN servizio_versione.id_servizio IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN servizio_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN servizio_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN servizio_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -266,7 +266,7 @@ COMMENT ON COLUMN fornitore_versione.id_azienda IS 'Identificatore del perimetro
 
 COMMENT ON COLUMN fornitore_versione.id_fornitore IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN fornitore_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN fornitore_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN fornitore_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -334,7 +334,7 @@ COMMENT ON COLUMN persona_versione.id_azienda IS 'Identificatore del perimetro a
 
 COMMENT ON COLUMN persona_versione.id_persona IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN persona_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN persona_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN persona_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -391,7 +391,7 @@ COMMENT ON COLUMN fornitura_versione.id_azienda IS 'Identificatore del perimetro
 
 COMMENT ON COLUMN fornitura_versione.id_fornitura IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN fornitura_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN fornitura_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN fornitura_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -449,7 +449,7 @@ COMMENT ON COLUMN supporto_versione.id_azienda IS 'Identificatore del perimetro 
 
 COMMENT ON COLUMN supporto_versione.id_supporto IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN supporto_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN supporto_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN supporto_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -497,7 +497,7 @@ COMMENT ON COLUMN dipendenza_asset_versione.id_azienda IS 'Identificatore del pe
 
 COMMENT ON COLUMN dipendenza_asset_versione.id_dipendenza_asset IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN dipendenza_asset_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN dipendenza_asset_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN dipendenza_asset_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -547,7 +547,7 @@ COMMENT ON COLUMN dipendenza_servizio_versione.id_azienda IS 'Identificatore del
 
 COMMENT ON COLUMN dipendenza_servizio_versione.id_dipendenza_servizio IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN dipendenza_servizio_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN dipendenza_servizio_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN dipendenza_servizio_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -595,7 +595,7 @@ COMMENT ON COLUMN copertura_asset_versione.id_azienda IS 'Identificatore del per
 
 COMMENT ON COLUMN copertura_asset_versione.id_copertura_asset IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN copertura_asset_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN copertura_asset_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN copertura_asset_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -641,7 +641,7 @@ COMMENT ON COLUMN copertura_servizio_versione.id_azienda IS 'Identificatore del 
 
 COMMENT ON COLUMN copertura_servizio_versione.id_copertura_servizio IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN copertura_servizio_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN copertura_servizio_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN copertura_servizio_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -689,7 +689,7 @@ COMMENT ON COLUMN fornitura_cpv_versione.id_azienda IS 'Identificatore del perim
 
 COMMENT ON COLUMN fornitura_cpv_versione.id_fornitura_cpv IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN fornitura_cpv_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN fornitura_cpv_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN fornitura_cpv_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -736,7 +736,7 @@ COMMENT ON COLUMN incarico_asset_versione.id_azienda IS 'Identificatore del peri
 
 COMMENT ON COLUMN incarico_asset_versione.id_incarico_asset IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN incarico_asset_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN incarico_asset_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN incarico_asset_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -782,7 +782,7 @@ COMMENT ON COLUMN incarico_servizio_versione.id_azienda IS 'Identificatore del p
 
 COMMENT ON COLUMN incarico_servizio_versione.id_incarico_servizio IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN incarico_servizio_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN incarico_servizio_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN incarico_servizio_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -828,7 +828,7 @@ COMMENT ON COLUMN incarico_azienda_versione.id_azienda IS 'Identificatore del pe
 
 COMMENT ON COLUMN incarico_azienda_versione.id_incarico_azienda IS 'Identificatore locale del relativo estremo; stesso perimetro aziendale.';
 
-COMMENT ON COLUMN incarico_azienda_versione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN incarico_azienda_versione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN incarico_azienda_versione.stato_record IS 'attivo | ritirato; attivo comprende anche le bozze.';
 
@@ -856,7 +856,7 @@ COMMENT ON COLUMN macroarea.edizione_modello IS 'Identificatore dell’edizione 
 
 COMMENT ON COLUMN macroarea.codice_macroarea IS 'Codice interno dichiarato tale, unico nell’edizione.';
 
-COMMENT ON COLUMN macroarea.denominazione IS 'Denominazione registrata, modificabile e non identificante.';
+COMMENT ON COLUMN macroarea.denominazione IS 'Denominazione della voce nell’edizione del catalogo.';
 
 COMMENT ON COLUMN macroarea.categoria_preassegnata IS 'minimo | basso | medio | alto; proprietà del catalogo, non del servizio.';
 
@@ -875,7 +875,7 @@ COMMENT ON COLUMN codice_cpv.edizione_cpv IS 'Identificatore dell’edizione imm
 
 COMMENT ON COLUMN codice_cpv.codice_completo IS 'Codice CPV completo di cifra di controllo, conservato come testo.';
 
-COMMENT ON COLUMN codice_cpv.denominazione IS 'Denominazione registrata, modificabile e non identificante.';
+COMMENT ON COLUMN codice_cpv.denominazione IS 'Denominazione della voce nell’edizione del catalogo.';
 
 -- revisione: catalogo o registro condiviso dalle letture del modello.
 
@@ -892,7 +892,7 @@ CREATE TRIGGER immutabile BEFORE UPDATE OR DELETE OR TRUNCATE ON revisione FOR E
 
 COMMENT ON COLUMN revisione.id_azienda IS 'Identificatore del perimetro aziendale; non un identificativo ACN.';
 
-COMMENT ON COLUMN revisione.numero_revisione IS 'Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita.';
+COMMENT ON COLUMN revisione.numero_revisione IS 'Numero progressivo della revisione all’interno dell’azienda.';
 
 COMMENT ON COLUMN revisione.registrata_il IS 'Istante UTC ordinato coerentemente con le revisioni impegnate; non una chiave unica.';
 

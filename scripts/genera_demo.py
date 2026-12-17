@@ -104,7 +104,7 @@ def call(a,r,changes,reviews=None,reason='Scenario simulato',general=False,prett
 
 
 if __name__=='__main__':
-    sql=['\\set ON_ERROR_STOP on','-- Generato da scripts/genera_demo.py. Nessun dato reale. Ogni SELECT è una transazione.','SET ROLE pw19_writer;']
+    sql=['\\set ON_ERROR_STOP on','-- Generato da scripts/genera_demo.py. Nessun dato reale.','-- Con l’autocommit attivo, ogni chiamata a scrivi_revisione viene eseguita in una transazione separata.','SET ROLE pw19_writer;']
     for a,beta in [(1,False),(2,True)]:
         data,reviews=demo(a,beta,True)
         sql += [call(a,0,data,pretty=True,reason='Censimento simulato ALFA/BETA'),call(a,1,{},reviews,pretty=True,reason='Esami simulati sullo snapshot numerico 1')]

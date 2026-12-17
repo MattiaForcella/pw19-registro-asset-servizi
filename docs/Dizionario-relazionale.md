@@ -31,7 +31,7 @@ Nessuna FK.
 | Attributo | NULL ammesso | Dominio e significato |
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `denominazione` | no | Denominazione registrata, modificabile e non identificante. |
 | `paese` | no | Codice territoriale; nessuna descrizione geografica duplicata. |
@@ -84,7 +84,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_asset` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `nome` | no | Nome descrittivo modificabile, non identificante. |
 | `descrizione` | no | Descrizione funzionale del fatto; testo non vuoto. |
@@ -140,7 +140,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_servizio` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `nome` | no | Nome descrittivo modificabile, non identificante. |
 | `descrizione` | no | Descrizione funzionale del fatto; testo non vuoto. |
@@ -194,7 +194,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_fornitore` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `denominazione` | no | Denominazione registrata, modificabile e non identificante. |
 | `paese` | no | Codice territoriale; nessuna descrizione geografica duplicata. |
@@ -251,7 +251,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_persona` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `nome_visualizzato` | no | Nome della persona nel registro; non è una credenziale. |
 | `email_professionale` | sì | Recapito professionale essenziale; formato e utilizzabilità da controllare. |
@@ -301,7 +301,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_fornitura` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `oggetto` | no | Oggetto concreto della fornitura. |
 | `descrizione` | no | Descrizione funzionale del fatto; testo non vuoto. |
@@ -355,7 +355,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_supporto` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `funzione` | no | Funzione svolta dal supporto o dalla copertura. |
 | `modalita` | no | necessario / sostituibile / ausiliario. |
@@ -402,7 +402,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_dipendenza_asset` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `natura` | no | esecuzione / dati / rete / alimentazione / altro. |
 | `descrizione` | no | Descrizione funzionale del fatto; testo non vuoto. |
@@ -450,7 +450,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_dipendenza_servizio` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `natura` | no | processo / informazione / continuita / altro. |
 | `descrizione` | no | Descrizione funzionale del fatto; testo non vuoto. |
@@ -498,7 +498,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_copertura_asset` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `funzione` | no | Funzione svolta dal supporto o dalla copertura. |
 | `condizioni` | sì | Condizioni della copertura; non possono occultare la copertura del singolo utilizzo esclusa. |
@@ -545,7 +545,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_copertura_servizio` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `funzione` | no | Funzione svolta dal supporto o dalla copertura. |
 | `condizioni` | sì | Condizioni della copertura; non possono occultare la copertura del singolo utilizzo esclusa. |
@@ -593,7 +593,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_fornitura_cpv` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `motivazione_pertinenza` | no | Perché il codice CPV è pertinente alla fornitura. |
 
@@ -640,7 +640,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_incarico_asset` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `descrizione_mandato` | no | Descrizione del mandato dell’incarico. |
 | `riferimento_designazione` | sì | Riferimento documentale della designazione, se disponibile. |
@@ -687,7 +687,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_incarico_servizio` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `descrizione_mandato` | no | Descrizione del mandato dell’incarico. |
 | `riferimento_designazione` | sì | Riferimento documentale della designazione, se disponibile. |
@@ -733,7 +733,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
 | `id_incarico_azienda` | no | Identificatore locale del relativo estremo; stesso perimetro aziendale. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `stato_record` | no | attivo / ritirato; attivo comprende anche le bozze. |
 | `descrizione_mandato` | no | Descrizione del mandato dell’incarico. |
 | `riferimento_designazione` | sì | Riferimento documentale della designazione, se disponibile. |
@@ -758,7 +758,7 @@ Nessuna FK.
 | `id_macroarea` | no | Identificatore tecnico globale del catalogo; chiave alternativa (edizione_modello,codice_macroarea). |
 | `edizione_modello` | no | Identificatore dell’edizione immutabile delle macroaree; fonte nel repository. |
 | `codice_macroarea` | no | Codice interno dichiarato tale, unico nell’edizione. |
-| `denominazione` | no | Denominazione della macroarea, fissa per l’edizione di riferimento. |
+| `denominazione` | no | Denominazione della voce nell’edizione del catalogo. |
 | `categoria_preassegnata` | no | minimo / basso / medio / alto; proprietà del catalogo, non del servizio. |
 
 **Riferimenti:**
@@ -780,7 +780,7 @@ Nessuna FK.
 | --- | --- | --- |
 | `edizione_cpv` | no | Identificatore dell’edizione immutabile del vocabolario; fonte nel repository. |
 | `codice_completo` | no | Codice CPV completo di cifra di controllo, conservato come testo. |
-| `denominazione` | no | Denominazione della voce CPV, fissa per l’edizione del vocabolario. |
+| `denominazione` | no | Denominazione della voce nell’edizione del catalogo. |
 
 **Riferimenti:**
 
@@ -799,7 +799,7 @@ Nessuna FK.
 | Attributo | NULL ammesso | Dominio e significato |
 | --- | --- | --- |
 | `id_azienda` | no | Identificatore del perimetro aziendale; non un identificativo ACN. |
-| `numero_revisione` | no | Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita. |
+| `numero_revisione` | no | Numero progressivo della revisione all’interno dell’azienda. |
 | `registrata_il` | no | Istante UTC ordinato coerentemente con le revisioni impegnate; non una chiave unica. |
 | `autore_tecnico` | no | Identificativo testuale del curatore tecnico; non Persona né validatore di business. |
 | `motivo` | no | Motivo del cambiamento atomico registrato. |

@@ -1,6 +1,8 @@
 \set ON_ERROR_STOP on
 
--- Generato da scripts/genera_demo.py. Nessun dato reale. Ogni SELECT è una transazione.
+-- Generato da scripts/genera_demo.py. Nessun dato reale.
+
+-- Con l’autocommit attivo, ogni chiamata a scrivi_revisione viene eseguita in una transazione separata.
 
 SET ROLE pw19_writer;
 

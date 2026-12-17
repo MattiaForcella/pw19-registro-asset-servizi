@@ -326,7 +326,7 @@ class Suite:
             if 'second' in locals() and second.poll() is None:second.kill();second.wait()
 
     def complete(self):
-        # Il piccolo perimetro BETA ha nessuna fornitura e tutti gli altri requisiti di completezza.
+        # BETA è un caso completo senza forniture.
         self.eq('SELECT pw19.verifica_completezza(2,2)','t')
 
     def dossiers(self):

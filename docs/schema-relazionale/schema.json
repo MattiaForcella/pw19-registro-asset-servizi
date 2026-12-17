@@ -156,7 +156,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -354,7 +354,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -575,7 +575,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -787,7 +787,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1019,7 +1019,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1215,7 +1215,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1431,7 +1431,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1600,7 +1600,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1775,7 +1775,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -1950,7 +1950,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2119,7 +2119,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2294,7 +2294,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2463,7 +2463,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2632,7 +2632,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2790,7 +2790,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "stato_record",
@@ -2882,7 +2882,7 @@
         {
           "name": "denominazione",
           "nullable": false,
-          "domain": "Denominazione registrata, modificabile e non identificante."
+          "domain": "Denominazione della voce nell’edizione del catalogo."
         },
         {
           "name": "categoria_preassegnata",
@@ -2947,7 +2947,7 @@
         {
           "name": "denominazione",
           "nullable": false,
-          "domain": "Denominazione registrata, modificabile e non identificante."
+          "domain": "Denominazione della voce nell’edizione del catalogo."
         }
       ],
       "primary_key": [
@@ -2986,7 +2986,7 @@
         {
           "name": "numero_revisione",
           "nullable": false,
-          "domain": "Intero positivo ordinato per azienda; può avere buchi, identifica solo una registrazione riuscita."
+          "domain": "Numero progressivo della revisione all’interno dell’azienda."
         },
         {
           "name": "registrata_il",

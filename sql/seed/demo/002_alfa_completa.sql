@@ -1,6 +1,7 @@
 \set ON_ERROR_STOP on
 -- Generato da scripts/genera_completamento.py. Richiede ALFA alla revisione 2.
--- Ogni SELECT è una transazione. Una riesecuzione non riparte automaticamente.
+-- Con l’autocommit attivo, ogni chiamata a scrivi_revisione viene eseguita in una transazione separata.
+-- Una riesecuzione non riparte automaticamente.
 SET ROLE pw19_writer;
 SELECT pw19.scrivi_revisione(1,2,'Completamento didattico CI e CPV','{
   "asset": [
