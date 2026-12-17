@@ -1,0 +1,3 @@
+"id_azienda","revisione","id_fornitura","codice","id_fornitore","oggetto","descrizione","natura","stato_operativo","riferimento_accordo","stato_cpv","motivo_cpv","id_persona_referente"
+"1","4","1","F-CLOUD-A","1","Servizi dati e accesso Internet","Servizi dati e connettività Internet per il server di produzione","servizio","in_essere",,"classificato",,"3"
+"1","4","2","F-LOG","2","Trasporto stradale refrigerato di prodotti alimentari","Prestazione simulata: trasporto su strada; esclusi deposito e noleggio veicoli","servizio","in_essere",,"classificato",,"4"

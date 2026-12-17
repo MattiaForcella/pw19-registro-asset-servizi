@@ -1,0 +1,4 @@
+"id_azienda","revisione","id_dipendenza_asset","id_dipendente","id_necessario","natura","descrizione","condizione"
+"1","4","1","2","3","dati","Persistenza dei consumi",
+"1","4","2","1","3","dati","Consultazione dei legami tra lotti",
+"1","4","3","3","4","dati","Esecuzione del motore sul server",

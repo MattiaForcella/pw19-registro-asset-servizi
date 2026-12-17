@@ -53,7 +53,7 @@ if __name__ == '__main__':
          '-- Generato da scripts/genera_completamento.py. Richiede ALFA alla revisione 2.',
          '-- Ogni SELECT è una transazione. Una riesecuzione non riparte automaticamente.',
          'SET ROLE pw19_writer;',
-         call(1,2,changes,reason='Completamento didattico CI e CPV'),
-         call(1,3,{},reviews,reason='Riesame simulato dei fornitori sul contesto r3'),
+         call(1,2,changes,pretty=True,reason='Completamento didattico CI e CPV'),
+         call(1,3,{},reviews,pretty=True,reason='Riesame simulato dei fornitori sul contesto r3'),
          'RESET ROLE;']
     (ROOT/'sql/seed/demo/002_alfa_completa.sql').write_text('\n'.join(sql)+'\n')

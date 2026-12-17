@@ -25,7 +25,13 @@
       3
     ]
   },
-  "scenario": "Indisponibilita o alterazione dei dati compromette tracciabilita e rilascio lotti; A-LOTTI sostiene S-TRAC e S-QUAL. Turno simulato: 8 ore.",
+  "turno_ore": 8,
+  "scenari": {
+    "A-LOTTI": "Un collegamento errato compromette la ricostruzione dei lotti da richiamare.",
+    "A-MES": "Un fermo interrompe la registrazione automatica dei consumi.",
+    "A-DB": "Una scrittura incoerente altera i legami tra consumi e prodotti finiti.",
+    "A-HOST": "Un guasto al server rende indisponibile la banca dati durante la produzione."
+  },
   "servizi": {
     "S-TRAC": "alto",
     "S-QUAL": "alto",

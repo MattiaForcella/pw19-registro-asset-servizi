@@ -222,6 +222,12 @@ class ExportSuite(Suite):
             assert self.run('SELECT pw19.fotografia(1,2)',role='admin',db=db).stdout==before
             p=subprocess.run(cmd,env=self.env,capture_output=True,text=True);assert p.returncode!=0
             assert self.run('SELECT count(*) FROM pw19.x01_asset_critici(1,2)',role='admin',db=db).stdout.strip()=='4'
+            # Riproduce lo stato precedente alla sola estensione 006.
+            self.run('DROP FUNCTION pw19.profilo_acn_fornitori(integer,integer)',role='admin',db=db)
+            cmd[-1]=str(ROOT/'sql/upgrade_profilo.sql')
+            p=subprocess.run(cmd,env=self.env,capture_output=True,text=True);assert p.returncode==0,p.stderr
+            assert self.run('SELECT pw19.fotografia(1,2)',role='admin',db=db).stdout==before
+            assert self.run('SELECT count(*) FROM pw19.profilo_acn_fornitori(2,2)',role='admin',db=db).stdout.strip()=='0'
         finally:self.run(f'DROP DATABASE {db} WITH (FORCE)',role='admin',db='postgres')
     def finish(self):
         ok=super().finish();path=ROOT/self.args.report;report=json.loads(path.read_text());report['natura']='test reali PostgreSQL e CSV PW19-R1; nessuna verifica normativa';path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return ok

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Esegue i blocchi della guida in due cluster nuovi e controlla gli esiti reali."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -101,7 +102,23 @@ def phase(name):
         assert m['esito']=='controllata' and len(rows['x05_cpv_forniture.csv'])==3 and rows['x11_anomalie.csv']==[]
         for example in ['x03_fornitori.csv','x04_forniture.csv','x05_cpv_forniture.csv']:
             assert (ROOT/'esempi'/example).read_bytes()==(root/'exports/alfa-r4'/example).read_bytes(),example
-        detail='Esempi dei fornitori, delle forniture e dei CPV identici ai CSV prodotti. 3 pacchetti verificati, 16 CSV ciascuno; ALFA r4 con 3 CPV e nessuna anomalia'
+        reference=ROOT/'esempi/alfa-r4'
+        example_manifest,_=verify_package(reference)
+        assert example_manifest['file']==m['file']
+        for entry in m['file']:
+            file=entry['file']
+            assert (reference/file).read_bytes()==(root/'exports/alfa-r4'/file).read_bytes(),file
+        with (root/'fornitori.csv').open(encoding='utf-8',newline='') as stream:
+            profile=list(csv.DictReader(stream))
+        assert [(r['id_fornitore'],r['codice_completo'],r['criterio_ict'],r['criterio_impatto'])
+                for r in profile]==[('1','72300000-8','si','no'),('1','72400000-4','si','no'),('2','60100000-9','no','si')]
+        assert all(r['id_azienda']=='1' and r['revisione']=='4' and r['paese']=='IT'
+                   and r['identificativo_fiscale']=='SIMULATO-FORNITORE-'+r['id_fornitore'] for r in profile)
+        assert value('SELECT count(*) FROM pw19.profilo_acn_fornitori(2,2)')=='0'
+        blocked=sql('SELECT * FROM pw19.profilo_acn_fornitori(1,2)',check=False)
+        assert blocked.returncode and 'PW13' in blocked.stderr
+        assert value('SELECT count(DISTINCT scenario_impatto) FROM pw19.asset_a(1,4)')=='5'
+        detail='16 CSV ALFA r4 e tre esempi identici. Profilo fornitori con tre CPV, vuoto per BETA r2 e bloccato per ALFA r2.'
     elif name=='blocco':
         m,rows=verify_package(root/'exports/alfa-r2-bloccata')
         assert m['esito']=='bloccato' and len(m['file'])==1 and len(rows['x11_anomalie.csv'])==3
@@ -148,7 +165,7 @@ def phase(name):
 def read_blocks(markdown):
     phases = [
         ('ambiente', 3), ('installazione', 4), ('base', 1), ('completa', 1),
-        ('lettura', 7), ('scrittura', 2), ('export', 3), ('blocco', 1),
+        ('lettura', 8), ('scrittura', 2), ('export', 4), ('blocco', 1),
         ('verifiche', 3), ('backup', 1), ('ripristino', 3), ('arresto', 2),
     ]
     pattern = r'^<!-- pw19-check: ([a-z]+) -->\n\n```sh\n(.*?)\n```$'
@@ -190,7 +207,7 @@ def main():
                 'ambiente':{'os':platform.platform(),'postgres':subprocess.check_output([str(pg_bin/'postgres'),'--version'],text=True).strip()},
                 'totale':len(expected),'superati':len(checks),'esito':'superato' if ok and stopped else 'fallito','test':checks,
                 'cluster_arrestati':stopped,'cronologia_git_presente':(ROOT/'.git').exists(),
-                'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [GUIDE,ROOT/'docs/estrazioni/tracciato.json',ROOT/'docs/schema-relazionale/schema.json',*sorted((ROOT/'esempi').glob('*.csv'))]+[p for folder in ['sql','scripts','tests'] for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ('.sql','.py','.json') and '__pycache__' not in p.parts]}}
+                'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [GUIDE,ROOT/'docs/estrazioni/tracciato.json',ROOT/'docs/schema-relazionale/schema.json',*sorted((ROOT/'esempi').rglob('*.*'))]+[p for folder in ['sql','scripts','tests'] for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ('.sql','.py','.json') and '__pycache__' not in p.parts]}}
         dest=ROOT/args.report;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         # Copie indipendenti: non sovrascrivere i rapporti storici delle fasi precedenti.
         for name in ['nucleo','export','piani']:

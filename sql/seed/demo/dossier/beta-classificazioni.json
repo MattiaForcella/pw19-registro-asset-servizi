@@ -10,7 +10,10 @@
       3
     ]
   },
-  "scenario": "Archivio locale BETA: alterazione dei lotti compromette il rilascio; nessun Supporto censito nel campione minimo.",
+  "turno_ore": 8,
+  "scenari": {
+    "A-LOTTI": "Un lotto errato compromette il rilascio della merce di BETA."
+  },
   "servizi": {
     "S-TRAC": "alto"
   },

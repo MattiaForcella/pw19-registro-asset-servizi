@@ -1,0 +1,4 @@
+"id_azienda","revisione","id_supporto","id_servizio","id_asset","funzione","modalita"
+"1","4","1","1","1","Ricerca dei lotti","necessario"
+"1","4","2","1","2","Registrazione dei consumi","necessario"
+"1","4","3","2","1","Verifica prima del rilascio","necessario"

@@ -27,5 +27,6 @@ DO $$ DECLARE t text; BEGIN
   END LOOP;
 END $$;
 \ir grants_export.sql
+\ir migrations/006_profilo_fornitori.sql
 RESET ROLE;
 COMMIT;

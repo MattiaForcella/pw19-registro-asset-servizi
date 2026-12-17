@@ -28,7 +28,7 @@ Il caso di studio è **ALFA**, un’impresa alimentare simulata. Il registro des
 | [scripts](scripts/) | Preparazione dell’ambiente, generazione dei dati, produzione e verifica dei CSV |
 | [docs](docs/) | Tavole, dizionari, specifiche e descrizione dei cataloghi |
 | [tests](tests/) | Prove automatiche e dati per verificare gli aggiornamenti |
-| [esempi](esempi/) | Tre CSV relativi ai fornitori di ALFA |
+| [esempi](esempi/) | Pacchetto ALFA r4 con 16 CSV e manifest, più i tre esempi sui fornitori |
 | [risultati](risultati/) | Rapporti del collaudo di riferimento |
 
 ## 3. Modello dei dati
@@ -41,13 +41,26 @@ Le 18 entità comprendono due cataloghi e il registro delle revisioni. Per le al
 
 ### 4.1 Aprire il progetto nel Terminale
 
-Se hai già il progetto sul Mac, puoi partire dal punto 3. Se sei già nella cartella del progetto nel Terminale, passa direttamente alla verifica con `ls`.
+Scegli una sola opzione. Se hai già il progetto sul Mac, puoi partire dal punto 3 dell’opzione A. Se sei già nella cartella del progetto nel Terminale, passa direttamente alla verifica con `ls`.
+
+**Opzione A — Scaricare lo ZIP**
 
 1. Nella pagina del progetto su GitHub, fai clic su **Code** e scegli **Download ZIP**.
 2. Nel Finder apri **Download** e fai doppio clic sul file ZIP per estrarlo. Se il browser ha già estratto l’archivio, usa la cartella che trovi in Download.
 3. Nel Finder individua la cartella che contiene `README.md`, `scripts` e `sql`. Il nome della cartella può includere quello del branch, per esempio `-main`.
 4. Premi **⌘ + Spazio**, scrivi **Terminale** e premi **Invio**.
 5. Nel Terminale scrivi `cd` seguito da uno spazio. Trascina dal Finder la cartella del progetto nella finestra del Terminale e premi **Invio**. Il Mac inserisce il percorso completo della cartella.
+
+**Opzione B — Clonare con Git**
+
+Se hai Git, puoi saltare i cinque passaggi precedenti. Apri il Terminale nella cartella in cui vuoi scaricare il progetto ed esegui il blocco seguente.
+
+```sh
+git clone https://github.com/MattiaForcella/pw19-registro-asset-servizi.git
+cd pw19-registro-asset-servizi
+```
+
+**Verifica comune alle due opzioni**
 
 Per verificare di essere nella cartella giusta, digita il comando seguente e premi **Invio**.
 
@@ -225,6 +238,8 @@ Il Terminale mostra due conferme `CREATE ROLE` e due `GRANT ROLE`. Il database �
 
 ## 7. Popolamento
 
+I due script contengono le schede simulate in formato JSON. Ogni chiamata a [scrivi_revisione](sql/migrations/002_api.sql#L121) controlla la revisione di partenza ed esegue gli [INSERT](sql/migrations/002_api.sql#L269) per registrare la nuova revisione, le identità nuove e le versioni modificate. Il numero restituito è la revisione dell’azienda, non il numero di righe inserite.
+
 ### 7.1 Caricare ALFA e BETA
 
 ALFA (azienda 1) rappresenta l’impresa alimentare. BETA (azienda 2) serve a verificare che le interrogazioni distinguano le aziende anche quando usano gli stessi codici. La sigla **r2** indica la seconda revisione di una singola azienda.
@@ -257,7 +272,7 @@ Tra `SET` e `RESET`, la colonna `scrivi_revisione` restituisce **`3, 4`** per AL
 
 ## 8. Interrogazioni
 
-Queste sette interrogazioni leggono i dati con il ruolo di lettore. Puoi ripeterle. I risultati indicati si riferiscono alla situazione appena dopo il caricamento.
+Le prime sette interrogazioni leggono i dati con il ruolo di lettore. Puoi ripeterle. I risultati indicati si riferiscono alla situazione appena dopo il caricamento.
 
 ### 8.1 A quale revisione è arrivata ciascuna azienda?
 
@@ -357,6 +372,20 @@ SQL
 
 **Risultato atteso** — Sette righe distinte, quattro asset e tre servizi. Il fornitore 1 copre l’infrastruttura tecnica. Le dipendenze portano al database, al software di produzione e all’archivio dei lotti, poi ai servizi che li utilizzano.
 
+### 8.8 Come eseguire gli esempi SQL raccolti in un file?
+
+Il file [esempi.sql](sql/queries/esempi.sql) raccoglie nove interrogazioni indipendenti. Q01–Q04 mostrano asset critici, servizi, fornitori rilevanti e CPV. Q05–Q06 collegano le forniture alle risorse e gli incarichi ai contatti. Q07–Q09 confrontano le revisioni della postazione marketing, ricostruiscono l’impatto del fornitore cloud e mostrano le anomalie di r2.
+
+<!-- pw19-check: lettura -->
+
+```sh
+"$PW19_PGBIN/psql" -X -v ON_ERROR_STOP=1 \
+  -h "$PW19_LAB/socket" -p "$PW19_PORT" -U pw19_demo_reader -d "$PW19_DB" \
+  -f sql/queries/esempi.sql
+```
+
+**Risultato atteso** — Nove tabelle. In Q07 la valutazione passa da `ignoto` a `non_critico`. Q08 restituisce sette righe e Q09 tre anomalie.
+
 ## 9. Storico
 
 ### 9.1 Aggiornare il recapito di Luca
@@ -431,7 +460,26 @@ python3 scripts/esporta.py --pg-bin "$PW19_PGBIN" --host "$PW19_LAB/socket" --po
 
 Anche BETA produce 16 file in modalità controllata. I file relativi alle forniture hanno solo l’intestazione.
 
-### 10.4 Verificare il blocco di ALFA a r2
+### 10.4 Preparare i dati per il foglio fornitori
+
+La funzione [profilo_acn_fornitori](sql/migrations/006_profilo_fornitori.sql) controlla la completezza e collega X03, X04 e X05. Restituisce una riga per fornitore rilevante e codice CPV distinto nella relativa edizione. I criteri ICT e di impatto riguardano il fornitore e si ripetono per ciascun codice. Le forniture senza un CPV applicabile restano fuori da questo elenco. Per risalire alle singole forniture usa X04 e X05.
+
+Lo [script SQL](sql/queries/esportazione_csv.sql) invia il CSV al Terminale con `COPY TO STDOUT`. Il comando salva il risultato fuori dal pacchetto dei 16 file e lo rinomina solo se l’esportazione riesce.
+
+<!-- pw19-check: export -->
+
+```sh
+"$PW19_PGBIN/psql" -X -q -v ON_ERROR_STOP=1 \
+  -h "$PW19_LAB/socket" -p "$PW19_PORT" -U pw19_demo_reader -d "$PW19_DB" \
+  -v azienda=1 -v revisione=4 -f sql/queries/esportazione_csv.sql \
+  > "$PW19_LAB/fornitori.csv.tmp" &&
+  mv "$PW19_LAB/fornitori.csv.tmp" "$PW19_LAB/fornitori.csv" &&
+  cat "$PW19_LAB/fornitori.csv"
+```
+
+**Risultato atteso** — Intestazione e tre righe, due per il fornitore cloud e una per il trasportatore. Il CSV serve a preparare i dati per il foglio ODS. La prova non verifica l’importazione nel portale ACN.
+
+### 10.5 Verificare il blocco di ALFA a r2
 
 Qui il risultato atteso è un **blocco**. Il comando intercetta il codice di uscita 2 e controlla i file disponibili.
 
@@ -459,7 +507,7 @@ I tre esempi seguenti appartengono ad ALFA a r4. Per collegare righe di file div
 2. In [X04, forniture](esempi/x04_forniture.csv), lo stesso identificativo porta alla fornitura di servizi dati e accesso a Internet (`F-CLOUD-A`), con `id_fornitura` pari a 1.
 3. In [X05, codici CPV delle forniture](esempi/x05_cpv_forniture.csv), due righe hanno `id_fornitura` pari a 1. Il vocabolario comune per gli appalti (CPV) distingue i servizi dati dall’accesso a Internet. La terza riga riguarda il trasporto stradale.
 
-La prova automatica confronta questi tre file byte per byte con quelli prodotti dal database. Sono disponibili anche la [descrizione dei dati simulati e dei cataloghi](docs/implementazione/cataloghi.md) e il [tracciato dei 16 file](docs/estrazioni/tracciato.json).
+Puoi consultare il [pacchetto completo ALFA r4](esempi/alfa-r4/) e controllarlo dalla cartella del progetto con `python3 scripts/verifica_pacchetto.py esempi/alfa-r4`. La prova automatica confronta tutti i 16 CSV e i tre esempi qui sopra byte per byte con quelli prodotti dal database. Il manifest registra anche la data della singola esecuzione. Sono disponibili anche la [descrizione dei dati simulati e dei cataloghi](docs/implementazione/cataloghi.md) e il [tracciato dei 16 file](docs/estrazioni/tracciato.json).
 
 ## 11. Test automatici
 
@@ -611,7 +659,7 @@ Dopo l’arresto, torna alla [sezione 5](#5-preparazione-del-laboratorio) per cr
 
 ### Aggiornare una versione precedente
 
-Le nuove installazioni contengono già le estrazioni e il catalogo con tre CPV. Gli script di aggiornamento sono destinati a installazioni precedenti e vengono provati su copie temporanee. `sql/upgrade_export.sql` aggiunge le funzioni di esportazione e di impatto al solo nucleo iniziale. `sql/upgrade_catalogo_trasporto.sql` aggiunge una sola volta il codice del trasporto. I file in `tests/fixtures/` ricreano le condizioni iniziali delle due prove.
+Le nuove installazioni contengono già le estrazioni e il catalogo con tre CPV. Gli script di aggiornamento sono destinati a installazioni precedenti e vengono provati su copie temporanee. `sql/upgrade_export.sql` aggiunge le funzioni di esportazione, impatto e profilo fornitori al solo nucleo iniziale. Se sono già presenti le migrazioni da 001 a 005 e manca solo il profilo, esegui una sola volta [upgrade_profilo.sql](sql/upgrade_profilo.sql) con `psql -f sql/upgrade_profilo.sql` come amministratore connesso al database interessato. `sql/upgrade_catalogo_trasporto.sql` aggiunge una sola volta il codice del trasporto. I file in `tests/fixtures/` ricreano le condizioni iniziali delle due prove.
 
 ### Scritture e revisioni
 
@@ -623,7 +671,7 @@ L'array `esami` contiene `id_fornitore`, `revisione_esaminata`, `forniture` (ID 
 
 ### Sorgenti e rigenerazione facoltativa
 
-[install.sql](sql/install.sql) stabilisce l’ordine di creazione di [tabelle e viste](sql/migrations/001_schema.sql), [funzioni di scrittura](sql/migrations/002_api.sql), [diagnostica](sql/migrations/003_diagnostica.sql), [estrazioni](sql/migrations/004_estrazioni.sql) e [analisi di impatto](sql/migrations/005_impatto.sql). Lo script [esporta.py](scripts/esporta.py) produce i CSV. [verifica_pacchetto.py](scripts/verifica_pacchetto.py) ne controlla struttura e impronte.
+[install.sql](sql/install.sql) stabilisce l’ordine di creazione di [tabelle e viste](sql/migrations/001_schema.sql), [funzioni di scrittura](sql/migrations/002_api.sql), [diagnostica](sql/migrations/003_diagnostica.sql), [estrazioni](sql/migrations/004_estrazioni.sql), [analisi di impatto](sql/migrations/005_impatto.sql) e [profilo fornitori](sql/migrations/006_profilo_fornitori.sql). Lo script [esporta.py](scripts/esporta.py) produce i CSV. [verifica_pacchetto.py](scripts/verifica_pacchetto.py) ne controlla struttura e impronte.
 
 I file SQL sono già pronti. Per rigenerarli, lavorare in una copia perché i comandi seguenti riscrivono i file generati. Il primo legge la [specifica dello schema](docs/schema-relazionale/schema.json), il secondo produce anche il tracciato CSV e gli ultimi due ricreano i dati e i dossier simulati.
 

@@ -1,0 +1,5 @@
+"id_azienda","revisione","id_persona","codice","nome_visualizzato","email_professionale","telefono_professionale","id_fornitore_affiliazione"
+"1","4","1","P-ANNA","Anna Simulato","anna@example.test",,
+"1","4","2","P-LUCA","Luca Simulato","luca@example.test",,
+"1","4","3","P-CLOUD","Cloud Simulato","cloud@example.test",,"1"
+"1","4","4","P-LOG","Log Simulato","log@example.test",,"2"

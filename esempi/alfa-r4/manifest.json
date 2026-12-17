@@ -1,0 +1,132 @@
+{
+  "tracciato": "PW19-R1",
+  "azienda": 1,
+  "codice_azienda": "ALFA",
+  "revisione": 4,
+  "modalita_richiesta": "controllata",
+  "esito": "controllata",
+  "prodotto_il": "2026-12-16T23:58:06.449946Z",
+  "provenienza_codice": {
+    "commit": null,
+    "stato": "working_tree",
+    "sha256": {
+      "scripts/esporta.py": "83a03971e3bfe51cb8b5e5bb0c8331c89a26e1441558cc59920604462ab3f5f9",
+      "scripts/genera_estrazioni.py": "1e6c75253c1b783db3aca9f4cc6c0225427dc0c3e6819cbf907968469e8823ea",
+      "scripts/genera_sql.py": "faba0968bbdcc8eea074945cb47c1d5630dcd9287bf966d3564ce8a66bd53466",
+      "scripts/genera_demo.py": "23e43df8d29272102f353b8a0428d750dc3ba22e67eb70cb4f2164417b77bc6c",
+      "scripts/genera_completamento.py": "1c23fdeafb8bb10ad1e0307a48fe59d9031940ef2abc98909df2c0c0ba38f1cf",
+      "docs/estrazioni/tracciato.json": "4814c0117d4be218a13cbba636a1a71f3f431c079e826e2cdac3a12c12edf774",
+      "docs/schema-relazionale/schema.json": "b09e876fa0d88a644d0421b3bcf40f8b83a199a75c626de9bbe758fe462a4f57",
+      "sql/grants_export.sql": "b526e07d109c324ddb590b5650a9906a05de260942a7456ee3ca4caabd51e32e",
+      "sql/install.sql": "376c4eecc6f9900ef525909386c948fcc27d1efdd296115fc330151d8cd746f2",
+      "sql/migrations/001_schema.sql": "72d387e9f091c2d001fbce20a4e9cf15f4063bf4ea59164c6fb1ad53f6a88256",
+      "sql/migrations/002_api.sql": "e4fb7123bdc8190c5ffa289f5c510a57c1d9bf0d72d3a1f3b0af190397a2db5f",
+      "sql/migrations/003_diagnostica.sql": "cbc677f2ef10ddae296ccdd2c46c1897859d5d4625928e61dfda2be7c8a813e7",
+      "sql/migrations/004_estrazioni.sql": "4948fecd098b573b1520c608289aefadb7b700ee3c1043cc735160625526a1a4",
+      "sql/migrations/005_impatto.sql": "d58d8d0c61fa045d0e2a5de06199e9d8da99d6afa17da4665d63cd71fc61beb4",
+      "sql/migrations/006_profilo_fornitori.sql": "3ea0d19b9d04adc4b65d3df34359cb2e4f84b2bc1a6ef2fdcec4d1b53e9cef72",
+      "sql/queries/esempi.sql": "ae84646dae8749b3e3eeeaa25617e1d2a83ef6185e5dccdf43b322e8afb3b8e5",
+      "sql/queries/esportazione_csv.sql": "1afdc0a119a0b1d89f3e357a7df8f7d3c51c34216dd5c78d5dc363a9bb0e1420",
+      "sql/ruoli.sql": "b1c172df7e1771951f6c9e434d7aaedfc9cd46f523d98c7f0e49edc7f37196b9",
+      "sql/seed/demo/001_alfa_beta.sql": "b929f3485a379ba5104d81a0c6598d5c23442ed65201add7b423317f3a9bcdb7",
+      "sql/seed/demo/002_alfa_completa.sql": "85fa48f32c243c39d8ec20b61e0e131bccbd8fbe4c4f146c68dc75db5d037d97",
+      "sql/seed/demo/dossier/alfa-classificazioni.json": "43880a130b1e12f18cc9462efaff8954c2dc7cfd2ead1432d89dafc766aeba8c",
+      "sql/seed/demo/dossier/alfa-completamento-ci-cpv-r3.json": "5385b457e1944ad665a1117f58c3db566542c71595cc589a6a73a83c04f851c0",
+      "sql/seed/demo/dossier/alfa-esame-1-r1.json": "cba3acf39491077b71cdffab80498e7c1d3a421b9f27fcb7842bcb4386890c1b",
+      "sql/seed/demo/dossier/alfa-esame-1-r3.json": "903338701d54c0a32765945f4dc8862fd598d336bc44b68f2c0f521888376ec4",
+      "sql/seed/demo/dossier/alfa-esame-2-r1.json": "de77db3d023fd18f440d61d7ec6fbf0ea3e605a01151dc7363beb61e6788e415",
+      "sql/seed/demo/dossier/alfa-esame-2-r3.json": "8425e6ef7b90a08c1b4d5e58506e20c427b55b32c0da039ea0106803283fa011",
+      "sql/seed/demo/dossier/beta-classificazioni.json": "160b77aa4f192380fabb8ef512616af8464b9a4c73403c77e44bf60fa24430c2",
+      "sql/seed/demo/dossier/beta-esame-1-r1.json": "e19539190f7ab65449a22a311f95ff5bfe4e4740bdae62bf4f357733c4d9a65d",
+      "sql/seed/reference/cataloghi.sql": "69c9f6d6d20026ae3ed02a302841f0c581e46caeb097b0abe3588858c6f98933",
+      "sql/upgrade_catalogo_trasporto.sql": "30920b5afebdafabb6dcad3e2360603b300eed5bd7f7c20e2129b211a48fe144",
+      "sql/upgrade_export.sql": "9e651918e94d3f83d237f95e6b41759bf93a5da05c4461dbf5e242fd104d5a56",
+      "sql/upgrade_profilo.sql": "f3c08839a1b36e73ea522afa1bbc441263efea862b6513a46bbf062f68fe9a32"
+    }
+  },
+  "fotografia_sha256": "86c20fa4b0b54087b50fc40f2f5e69dfa287c16b5f7f112829ac2503be329e8a",
+  "funzioni_db_sha256": "a9464a35ccb3669760783f8a5e8d599abfde2217017e3309a858687a78b9578b",
+  "file": [
+    {
+      "file": "x01_asset_critici.csv",
+      "righe": 4,
+      "sha256": "5f0db8cb4ef5acf0ead11c111f5157985d1a4e836a586cd799f14a3aa1c957bd"
+    },
+    {
+      "file": "x02_servizi.csv",
+      "righe": 3,
+      "sha256": "d46a570d17a090c66eb736d6324472017c82be772e1df838518a053c2d0cab7a"
+    },
+    {
+      "file": "x03_fornitori.csv",
+      "righe": 2,
+      "sha256": "c9cad6df80b3d903be7e5a905d9049e2ceed1ae2a0812ff12e625cafa565cc4d"
+    },
+    {
+      "file": "x04_forniture.csv",
+      "righe": 2,
+      "sha256": "d7f07cb571aaef0701ce9fd0f836dbae38314f7b9b78f46b7f9091adf18aee8b"
+    },
+    {
+      "file": "x05_cpv_forniture.csv",
+      "righe": 3,
+      "sha256": "90bfbb8598e0e76bac6b1daa5899bfb8070720e625b9c8a283afae589b1e2812"
+    },
+    {
+      "file": "x06_coperture_asset.csv",
+      "righe": 1,
+      "sha256": "c2b4945642d5e6891dd77592e5acdd1d52bfede2ce798e85693a1015f58b36f5"
+    },
+    {
+      "file": "x06_coperture_servizi.csv",
+      "righe": 1,
+      "sha256": "d42d5be46ae75bd268778517de4927b21671b6f8f1507794b42f8932594a9268"
+    },
+    {
+      "file": "x07_supporti.csv",
+      "righe": 3,
+      "sha256": "2db0bcf06deb4d597cd67a268e75aca74a235ce384061b6732822a26f080d793"
+    },
+    {
+      "file": "x08_dipendenze_asset.csv",
+      "righe": 3,
+      "sha256": "8dbfe5dbced9affdbff4a732c4a5d990958fbec915d69ac613901590ee6d0916"
+    },
+    {
+      "file": "x08_dipendenze_servizi.csv",
+      "righe": 1,
+      "sha256": "77f1b2e7163f91e0a30daa5b601b597aea49e0144907983d693602143e0bffd5"
+    },
+    {
+      "file": "x09_incarichi_asset.csv",
+      "righe": 5,
+      "sha256": "bbfc4c0e3c13a03f557aba7b348024a2adbf7a847ef7813e385912e93eb5dc20"
+    },
+    {
+      "file": "x09_incarichi_servizi.csv",
+      "righe": 3,
+      "sha256": "262cbb4edff43ad900278628024823fba6a70f82a984352033f61783eddded34"
+    },
+    {
+      "file": "x09_incarichi_azienda.csv",
+      "righe": 0,
+      "sha256": "242e6fb7439a119c97f7b3120f1f18e336e46ec66566386024eb15eec7a1967f"
+    },
+    {
+      "file": "x10_contatti.csv",
+      "righe": 4,
+      "sha256": "dae9e1ed8a5dd5deb9e68285e811670af16ab5d0f190daf4170251a6ef182e44"
+    },
+    {
+      "file": "x11_anomalie.csv",
+      "righe": 0,
+      "sha256": "20c53c375a1e2c8f718e9d9b69838631502d7e6c2ba66303017300efef3e4dfc"
+    },
+    {
+      "file": "x12_asset.csv",
+      "righe": 5,
+      "sha256": "28972436f508c7c23bbdc50edbf24873142cb35d2a88f42e358507c22d0b6268"
+    }
+  ],
+  "limite": "Pacchetto didattico; controllo tecnico di completezza, nessuna attestazione di conformità o importabilità ACN."
+}

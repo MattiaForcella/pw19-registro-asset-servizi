@@ -210,7 +210,7 @@ class Suite:
     def history(self):
         a=self.fresh(); self.run(call(a,2,{'persona':[dict(id_persona=2,email_professionale='luca.nuovo@example.test')],'asset':[{**demo()[0]['asset'][0],'id_asset':70,'codice':'A-FUTURO'},dict(id_asset=1,nome='Nome nuovo')]}))
         self.eq(f"SELECT email_professionale FROM pw19.persona_a({a},2) WHERE id_persona=2",'luca@example.test')
-        self.eq(f"SELECT nome FROM pw19.asset_a({a},2) WHERE id_asset=1",'A-LOTTI')
+        self.eq(f"SELECT nome FROM pw19.asset_a({a},2) WHERE id_asset=1",'Archivio dei lotti')
         self.eq(f'SELECT count(*) FROM pw19.asset_a({a},2) WHERE id_asset=70',0)
         self.eq(f'SELECT count(*) FROM pw19.asset_a({a},3) WHERE id_asset=70',1)
 
