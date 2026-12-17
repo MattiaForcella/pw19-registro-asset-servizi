@@ -198,7 +198,7 @@ Se il Terminale torna al prompt senza messaggi, la creazione è riuscita.
 
 ### 6.2 Installare lo schema
 
-[install.sql](sql/install.sql) crea i gruppi, applica in ordine le migrazioni da 001 a 005, carica i cataloghi e assegna i permessi in una sola transazione.
+[install.sql](sql/install.sql) crea i gruppi, applica le migrazioni da 001 a 006, carica i cataloghi e assegna i permessi in una sola transazione.
 
 <!-- pw19-check: installazione -->
 
@@ -446,7 +446,7 @@ python3 scripts/esporta.py --pg-bin "$PW19_PGBIN" --host "$PW19_LAB/socket" --po
 python3 scripts/verifica_pacchetto.py "$PW19_LAB/exports/alfa-r4"
 ```
 
-Il verificatore conferma 16 file in modalità controllata. X05 contiene tre associazioni CPV. X11 contiene soltanto l’intestazione.
+Il verificatore conferma 16 file in modalità controllata. X05 contiene tre associazioni CPV. X11 contiene soltanto l’intestazione. Puoi confrontare i file appena generati con i [16 CSV di riferimento di ALFA alla revisione 4](esempi/alfa-r4/), già disponibili nel repository con il loro manifest.
 
 ### 10.3 Esportare BETA a r2
 
